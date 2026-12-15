@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yinuo Wang · Data & Backend</title>
+<meta name="description" content="Yinuo Wang (Yenak) — MSc Computer Science at UPM. Data analytics, NLP and Java backend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f380f; --dark:#306230; --mid:#8bac0f; --lite:#9bbc0f; --glow:#cadc9f;
+    --shell:#d8d4c8; --shell2:#c4c0b3; --bezel:#5f6475; --red:#c8323c; --px:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"IBM Plex Mono",ui-monospace,monospace; color:var(--ink); line-height:1.65;
+    background:var(--shell);
+    background-image:linear-gradient(var(--shell2) 1px,transparent 1px),linear-gradient(90deg,var(--shell2) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  a{color:inherit}
+  .px{font-family:"Press Start 2P",monospace;letter-spacing:.5px;line-height:1.6}
+  /* pixel border with notched corners */
+  .box{
+    background:#efece3; position:relative;
+    box-shadow:0 calc(-1*var(--px)) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),
+               calc(-1*var(--px)) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink),
+               var(--px) calc(2*var(--px)) 0 0 var(--dark),calc(2*var(--px)) var(--px) 0 0 var(--dark);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:var(--px) solid var(--dark)}
+  nav .in{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px}
+  nav .logo{color:var(--lite);font-size:12px;text-decoration:none}
+  nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
+  nav ul a{color:var(--mid);text-decoration:none;font-size:10px}
+  nav ul a:hover,nav ul a:focus{color:var(--glow)}
+  nav ul a::before{content:"▶ ";opacity:0}
+  nav ul a:hover::before,nav ul a:focus::before{opacity:1}
+
+  /* ---------- HERO / CONSOLE ---------- */
+  .hero{max-width:1040px;margin:auto;padding:56px 20px 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .console{background:var(--bezel);padding:28px 28px 34px;border-radius:12px 12px 48px 12px;box-shadow:inset -6px -6px 0 #4c5060,inset 6px 6px 0 #747a8d,10px 10px 0 var(--dark)}
+  .screen-wrap{background:#4a4e5c;padding:20px 26px 14px;border-radius:8px 8px 28px 8px;position:relative}
+  .led{position:absolute;left:8px;top:46%;width:8px;height:8px;background:var(--red);animation:blink 1.2s steps(1) infinite}
+  .screen{background:var(--lite);min-height:250px;padding:22px 20px;position:relative;overflow:hidden;
+          background-image:repeating-linear-gradient(0deg,rgba(15,56,15,.07) 0 2px,transparent 2px 4px)}
+  .hud{display:flex;justify-content:space-between;font-size:10px;color:var(--ink)}
+  .name{font-size:clamp(22px,3.6vw,34px);margin:26px 0 12px;color:var(--ink)}
+  .cls{font-size:10px;color:var(--dark)}
+  .cursor{display:inline-block;width:.6em;height:1em;background:var(--ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  .start{display:block;text-align:center;margin-top:30px;font-size:12px;animation:blink 1s steps(1) infinite;text-decoration:none}
+  .sprite{position:absolute;right:18px;bottom:26px;width:30px;height:30px;animation:bob .8s steps(1) infinite}
+  .ground{position:absolute;left:0;right:0;bottom:10px;height:6px;background:repeating-linear-gradient(90deg,var(--dark) 0 8px,transparent 8px 12px)}
+  .brand{color:#c9c6bd;font-size:9px;text-align:center;margin-top:10px}
+  .controls{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding:0 8px}
+  .dpad{position:relative;width:84px;height:84px}
+  .dpad i{position:absolute;background:#22242c}
+  .dpad i:nth-child(1){left:28px;top:0;width:28px;height:84px}
+  .dpad i:nth-child(2){top:28px;left:0;height:28px;width:84px}
+  .ab{display:flex;gap:16px;transform:rotate(-20deg)}
+  .ab a{width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#f4d6d8;font-size:10px;text-decoration:none;box-shadow:inset -4px -4px 0 #8f2129;transition:transform .08s}
+  .ab a:active{transform:translateY(3px)}
+  .ss{display:flex;justify-content:center;gap:22px;margin-top:18px}
+  .ss a{font-size:8px;color:#c9c6bd;text-decoration:none;text-align:center}
+  .ss a::before{content:"";display:block;width:44px;height:10px;margin:0 auto 6px;border-radius:6px;background:#22242c;transform:rotate(-20deg)}
+
+  .intro h1{font-size:clamp(16px,2.4vw,22px);margin-bottom:22px}
+  .intro p{margin-bottom:16px;font-size:16px}
+  .xp{margin:26px 0 30px}
+  .xp .lbl{font-size:9px;display:flex;justify-content:space-between;margin-bottom:8px}
+  .bar{height:18px;background:#efece3;box-shadow:0 0 0 var(--px) var(--ink);display:flex;gap:3px;padding:3px}
+  .bar span{flex:1;background:var(--dark)}
+  .bar span.off{background:transparent}
+  .btns{display:flex;gap:18px;flex-wrap:wrap}
+  .btn{font-family:"Press Start 2P",monospace;font-size:10px;text-decoration:none;padding:14px 16px;background:var(--ink);color:var(--lite);
+       box-shadow:5px 5px 0 var(--mid);transition:transform .08s,box-shadow .08s}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--mid)}
+  .btn.alt{background:#efece3;color:var(--ink);box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--mid)}
+
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1040px;margin:auto;padding:40px 20px 56px}
+  .sec-h{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--lite);padding:14px 18px;font-size:14px;margin-bottom:34px;border-bottom:var(--px) solid var(--dark)}
+  .sec-h .tag{margin-left:auto;font-size:8px;color:var(--mid)}
+  .sec-h .arrow{animation:blink 1s steps(1) infinite}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .stats .box{padding:24px 26px}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:15px}
+  .kv dt{font-family:"Press Start 2P";font-size:9px;padding-top:5px;color:var(--dark)}
+  .lore p{margin-bottom:14px;font-size:15px}
+  .lore h3{font-size:10px;margin-bottom:16px}
+
+  .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .inv .box{padding:22px 24px}
+  .inv h3{font-size:10px;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+  .slots{display:flex;flex-wrap:wrap;gap:10px}
+  .slot{font-size:13px;padding:6px 10px;background:var(--ink);color:var(--glow)}
+  .slot.dim{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--dark)}
+  .legend{font-size:12px;margin-top:22px;opacity:.8}
+
+  .quests{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+  .q{padding:24px 26px;display:flex;flex-direction:column}
+  .q .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .q h3{font-size:11px;line-height:1.7}
+  .status{font-family:"Press Start 2P";font-size:8px;padding:6px 8px;white-space:nowrap}
+  .status.clear{background:var(--ink);color:var(--lite)}
+  .status.prog{background:var(--lite);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .status.boss{background:var(--red);color:#fff}
+  .q p{font-size:14.5px;margin-bottom:14px}
+  .q ul{list-style:none;font-size:14px;margin-bottom:16px}
+  .q li{padding-left:18px;position:relative;margin-bottom:4px}
+  .q li::before{content:"■";position:absolute;left:0;font-size:9px;top:4px;color:var(--dark)}
+  .q .tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+  .q .tech span{font-size:12px;padding:3px 8px;box-shadow:inset 0 0 0 2px var(--dark)}
+  .q .link{margin-top:16px;font-family:"Press Start 2P";font-size:9px;text-decoration:none;align-self:flex-start;border-bottom:3px solid var(--mid);padding-bottom:4px}
+  .q .link:hover{background:var(--lite)}
+  .q.main{grid-column:1/-1;background:#e5ecd0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
+  .stage{padding:12px 14px;font-size:13px;box-shadow:inset 0 0 0 2px var(--ink);background:#efece3}
+  .stage b{font-family:"Press Start 2P";font-size:9px;display:block;margin-bottom:8px}
+  .stage.now{background:var(--ink);color:var(--glow)}
+
+  .map{position:relative;padding-left:34px}
+  .map::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:4px;background:repeating-linear-gradient(var(--dark) 0 8px,transparent 8px 14px)}
+  .stop{position:relative;margin-bottom:26px;padding:18px 22px}
+  .stop::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;background:var(--ink);box-shadow:0 0 0 4px var(--shell)}
+  .stop.here::before{background:var(--red);animation:blink 1s steps(1) infinite}
+  .stop .w{font-size:9px;color:var(--dark);margin-bottom:8px}
+  .stop h3{font-size:11px;margin-bottom:8px}
+  .stop p{font-size:14.5px}
+
+  .save{text-align:center;background:var(--ink);color:var(--lite);padding:44px 24px}
+  .save h2{font-size:clamp(14px,2.4vw,20px);margin-bottom:16px}
+  .save p{color:var(--glow);margin-bottom:30px}
+  .save .btns{justify-content:center}
+  .save .btn{background:var(--lite);color:var(--ink);box-shadow:5px 5px 0 var(--dark)}
+  footer{text-align:center;font-size:9px;padding:30px 20px 50px;color:var(--dark)}
+
+  @keyframes blink{50%{opacity:0}}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:36px}
+    .stats,.quests,.inv,.stages{grid-template-columns:1fr}
+    nav ul{gap:14px} nav .logo{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo px" href="#top">YW.EXE</a>
+    <ul class="px">
+      <li><a href="#player">Player</a></li>
+      <li><a href="#inventory">Inventory</a></li>
+      <li><a href="#quests">Quests</a></li>
+      <li><a href="#map">Map</a></li>
+      <li><a href="#save">Save</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="console" aria-label="Retro console showing Yinuo Wang's title screen">
+    <div class="screen-wrap">
+      <span class="led" aria-hidden="true"></span>
+      <div class="screen">
+        <div class="hud px"><span>♥♥♥</span><span>LV.01</span></div>
+        <div class="name px">YINUO<br>WANG<span class="cursor" aria-hidden="true"></span></div>
+        <div class="cls px">DATA · NLP · JAVA BACKEND</div>
+        <a class="start px" href="#player">PRESS START</a>
+        <svg class="sprite" viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0f380f" d="M2 0h2v1H2zM1 1h4v1H1zM0 2h1v1H0zM2 2h2v1H2zM5 2h1v1H5zM0 3h6v1H0zM1 4h1v1H1zM4 4h1v1H4zM0 5h1v1H0zM5 5h1v1H5z"/></svg>
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+      <div class="brand px">PIXEL MATRIX · STEREO DATA</div>
+    </div>
+    <div class="controls">
+      <div class="dpad" aria-hidden="true"><i></i><i></i></div>
+      <div class="ab px">
+        <a href="https://github.com/YinuoWang-CS" target="_blank" rel="noopener" title="GitHub">B</a>
+        <a href="#quests" title="Projects">A</a>
+      </div>
+    </div>
+    <div class="ss px">
+      <a href="#save">SELECT</a>
+      <a href="#player">START</a>
+    </div>
+  </div>
+
+  <div class="intro">
+    <h1 class="px">Hi, I'm Yenak.</h1>
+    <p>I turn messy text and data into clear, useful insight.</p>
+    <p>MSc Computer Science student at <strong>Universiti Putra Malaysia</strong>. My research: sentiment analysis of noisy Chinese short texts with a lightweight <strong>BERT + Sparsemax</strong> model.</p>
+    <div class="xp">
+      <div class="lbl px"><span>XP · CLASS CHANGE</span><span>LV.02 NEXT</span></div>
+      <div class="bar" role="img" aria-label="Progress bar, mostly full"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <p style="font-size:13px;margin-top:10px">▶ Next level: a full-time <strong>Data</strong> or <strong>Java Backend</strong> role in Malaysia or China (from 2027).</p>
+    </div>
+    <div class="btns">
+      <a class="btn" href="#quests">▶ View quests</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/wangyenak/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="player">
+  <h2 class="sec-h px"><span class="arrow">▶</span> PLAYER INFO <span class="tag">01/05</span></h2>
+  <div class="stats">
+    <div class="box">
+      <dl class="kv">
+        <dt>NAME</dt><dd>Wang Yinuo (Yenak)</dd>
+        <dt>CLASS</dt><dd>Data Analyst · NLP · Java Backend</dd>
+        <dt>GUILD</dt><dd>MSc Computer Science, UPM (2024 – Feb 2027)</dd>
+        <dt>MAP</dt><dd>Kuala Lumpur, Malaysia</dd>
+        <dt>LANG</dt><dd>Chinese (native) · English (professional)</dd>
+        <dt>STATUS</dt><dd><strong>▶ Open to full-time roles</strong></dd>
+      </dl>
+    </div>
+    <div class="box lore">
+      <h3 class="px">// LORE</h3>
+      <p>I started in the humanities: a BA in Teaching Chinese as an International Language, then work as a Chinese teacher at New Oriental and in product operations at Sina Weibo.</p>
+      <p>I switched class to computer science because I wanted to understand how programs really work — and to build them.</p>
+      <p>That path gave me two rare skills for a data person: I understand <strong>language</strong>, and I understand <strong>users</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="inventory">
+  <h2 class="sec-h px"><span class="arrow">▶</span> INVENTORY <span class="tag">02/05</span></h2>
+  <div class="inv">
+    <div class="box">
+      <h3 class="px">⚔ WEAPONS</h3>
+      <div class="slots"><span class="slot">Python</span><span class="slot">SQL</span><span class="slot">Java</span></div>
+    </div>
+    <div class="box">
+      <h3 class="px">🛡 DATA & ML</h3>
+      <div class="slots"><span class="slot">pandas</span><span class="slot">scikit-learn</span><span class="slot">NLTK</span><span class="slot">TF-IDF</span><span class="slot">Streamlit</span><span class="slot">Tableau</span><span class="slot">Hadoop</span><span class="slot dim">BERT</span></div>
+    </div>
+    <div class="box">
+      <h3 class="px">⚙ BACKEND</h3>
+      <div class="slots"><span class="slot">Spring Boot</span><span class="slot">MySQL</span><span class="slot">Git</span><span class="slot">Jupyter</span></div>
+    </div>
+  </div>
+  <p class="legend">■ equipped (used in shipped projects) &nbsp; □ in training (research / in progress)</p>
+</section>
+
+<section id="quests">
+  <h2 class="sec-h px"><span class="arrow">▶</span> QUEST LOG <span class="tag">03/05</span></h2>
+  <div class="quests">
+
+    <article class="box q main">
+      <div class="top"><h3 class="px">Chinese Review Insights</h3><span class="status prog">IN PROGRESS</span></div>
+      <p>An end-to-end platform that reads Chinese product reviews and turns them into business insight. Built in three stages:</p>
+      <div class="stages">
+        <div class="stage now"><b>STAGE 1</b>Data analysis with MySQL + dashboard</div>
+        <div class="stage"><b>STAGE 2</b>Thesis BERT + Sparsemax model served as an API</div>
+        <div class="stage"><b>STAGE 3</b>Spring Boot backend that ties it together</div>
+      </div>
+      <div class="tech"><span>Python</span><span>MySQL</span><span>Jupyter</span><span>BERT</span><span>Spring Boot</span></div>
+      <a class="link" href="https://github.com/YinuoWang-CS/chinese-review-insights" target="_blank" rel="noopener">▶ OPEN REPO</a>
+    </article>
+
+    <article class="box q">
+      <div class="top"><h3 class="px">Mini Wallet</h3><span class="status clear">CLEAR</span></div>
+      <p>A wallet backend for top-up, transfers and transaction history.</p>
+      <ul><li>Idempotency keys stop duplicate payments</li><li>Double-entry ledger keeps every balance correct</li></ul>
+      <div class="tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div>
+      <a class="link" href="https://github.com/YinuoWang-CS/mini-wallet" target="_blank" rel="noopener">▶ OPEN REPO</a>
+    </article>
+
+    <article class="box q">
+      <div class="top"><h3 class="px">Heart Disease Risk App</h3><span class="status clear">CLEAR</span></div>
+      <p>Project lead. A risk screening tool on CDC 2022 BRFSS data (445K records).</p>
+      <ul><li>Feature selection: 40 → 16 features</li><li>SMOTENC for class imbalance</li><li>Best model SVM: AUC-ROC 0.85, F1 0.47</li></ul>
+      <div class="tech"><span>Python</span><span>scikit-learn</span><span>Streamlit</span></div>
+      <a class="link" href="https://github.com/YinuoWang-CS/Heart-Disease-Prediction" target="_blank" rel="noopener">▶ OPEN REPO</a>
+    </article>
+
+    <article class="box q">
+      <div class="top"><h3 class="px">Amazon India Reviews</h3><span class="status clear">CLEAR</span></div>
+      <p>Sentiment analysis and rating prediction for an e-commerce platform.</p>
+      <ul><li>8,927 clean reviews from 20,336 nested records</li><li>Found a 25% negative rate in Home Improvement</li><li>Random Forest: R² +80% vs baseline, MAE 0.172</li></ul>
+      <div class="tech"><span>Python</span><span>pandas</span><span>TextBlob</span><span>Chart.js</span></div>
+    </article>
+
+    <article class="box q">
+      <div class="top"><h3 class="px">DE vs GA for SVR Tuning</h3><span class="status clear">CLEAR</span></div>
+      <p>Compared two evolutionary algorithms for tuning a model that predicts building heating load.</p>
+      <ul><li>30 independent runs with statistical tests</li><li>Tuning cut test RMSE about 4.5× to 0.47 kWh/m²</li></ul>
+      <div class="tech"><span>Python</span><span>scikit-learn</span><span>Statistics</span></div>
+    </article>
+
+    <article class="box q">
+      <div class="top"><h3 class="px">Master's Thesis</h3><span class="status boss">BOSS FIGHT</span></div>
+      <p>Sentiment analysis of noisy Chinese short texts.</p>
+      <ul><li>Lightweight BERT + Sparsemax replaces heavier Bi-GRU and CTM modules</li><li>Built-in explanations: attention mapped to keywords</li><li>Proposal defense passed; ablation study running</li></ul>
+      <div class="tech"><span>BERT</span><span>Sparsemax</span><span>NLP</span></div>
+    </article>
+
+    <article class="box q">
+      <div class="top"><h3 class="px">SMS Spam Detection</h3><span class="status clear">CLEAR</span></div>
+      <p>Text classification with TF-IDF and classical ML.</p>
+      <ul><li>Naive Bayes reached 1.00 precision on spam</li><li>TF-IDF fit on training data only — no leakage</li></ul>
+      <div class="tech"><span>Python</span><span>NLTK</span><span>scikit-learn</span></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="map">
+  <h2 class="sec-h px"><span class="arrow">▶</span> WORLD MAP <span class="tag">04/05</span></h2>
+  <div class="map">
+    <div class="box stop here">
+      <div class="w px">CURRENT AREA</div>
+      <h3 class="px">Universiti Putra Malaysia</h3>
+      <p>Master of Computer Science, 2024 – Feb 2027. Research in NLP and sparse attention.</p>
+    </div>
+    <div class="box stop">
+      <div class="w px">EARLIER AREA</div>
+      <h3 class="px">Sina Weibo</h3>
+      <p>Product operations, about one year. Learned how users behave on a large social platform.</p>
+    </div>
+    <div class="box stop">
+      <div class="w px">EARLIER AREA</div>
+      <h3 class="px">New Oriental</h3>
+      <p>High school Chinese teacher. Learned to explain hard ideas in simple steps.</p>
+    </div>
+    <div class="box stop">
+      <div class="w px">STARTING TOWN</div>
+      <h3 class="px">Beijing Language & Culture University</h3>
+      <p>BA, Teaching Chinese as an International Language.</p>
+    </div>
+  </div>
+</section>
+
+<section id="save">
+  <div class="save box">
+    <h2 class="px">▶ SAVE POINT</h2>
+    <p>Hiring for data or backend? Let's talk.</p>
+    <div class="btns">
+      <a class="btn" href="mailto:gs72484@student.upm.edu.my">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/wangyenak/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/YinuoWang-CS" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="px">GAME SAVED · © 2026 YINUO WANG · CONTINUE? ▶ YES</footer>
+
+</body>
+</html>
