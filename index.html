@@ -3,124 +3,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wang Yinuo · Data & NLP</title>
-<meta name="description" content="Wang Yinuo (Yenak) — MSc Computer Science, Universiti Putra Malaysia. Data analytics, NLP and Java backend.">
+<title>Wang Yinuo · AI, Data Analytics & Engineering</title>
+<meta name="description" content="Wang Yinuo (王艺诺 · Yenak) — MSc Computer Science at Universiti Putra Malaysia (CGPA 3.81). Cited RAG & MCP systems, SQL & experimentation analytics, NLP research, and Java Spring Boot backend.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf8f3; --paper:#ffffff; --ink:#1d2330; --soft:#5b6170; --line:#e6e2d8;
-    --accent:#2f5d50; --accent-soft:#e3ece7; --warm:#b5653a;
-    --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+    --bg:#faf8f3; --paper:#ffffff; --subtle:#f3efe6; --ink:#1d2330; --soft:#5b6170; --line:#e6e2d8;
+    --accent:#2f5d50; --accent-soft:#e3ece7; --warm:#b5653a; --warm-soft:#f7ebe4;
+    --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:24px}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.68}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
   a:hover{border-color:var(--accent)}
   img{display:block;max-width:100%}
 
   /* ---------- layout ---------- */
-  .wrap{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
-  aside{position:sticky;top:0;height:100vh;padding:48px 36px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg)}
-  main{max-width:820px;padding:56px 64px 80px}
+  .wrap{display:grid;grid-template-columns:295px 1fr;min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;padding:42px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg)}
+  main{max-width:920px;padding:52px 60px 84px}
 
   /* ---------- sidebar ---------- */
-  .portrait{width:132px;height:132px;border-radius:50%;object-fit:cover;background:var(--accent-soft);margin-bottom:22px}
+  .portrait{width:124px;height:124px;border-radius:50%;object-fit:cover;background:var(--accent-soft);margin-bottom:18px;border:2px solid var(--line)}
   .ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:11px;background:repeating-linear-gradient(45deg,var(--accent-soft) 0 8px,#edf2ef 8px 16px)}
-  .name{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.15}
-  .cn{font-family:"Noto Serif SC",serif;font-size:15px;color:var(--soft);margin-top:4px;letter-spacing:2px}
-  .role{color:var(--soft);font-size:14px;margin:14px 0 28px;line-height:1.55}
+  .name{font-family:var(--serif);font-size:29px;font-weight:500;line-height:1.15}
+  .cn{font-family:"Noto Serif SC",serif;font-size:14.5px;color:var(--soft);margin-top:4px;letter-spacing:2px}
+  .role{color:var(--soft);font-size:13.5px;margin:12px 0 24px;line-height:1.55}
   .nav{list-style:none;display:flex;flex-direction:column;gap:2px;margin-bottom:auto}
-  .nav a{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;padding:6px 0;border:0}
+  .nav a{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:13.5px;padding:5.5px 0;border:0}
   .nav a::before{content:"";width:14px;height:1px;background:var(--line);transition:width .25s,background .25s}
   .nav a:hover::before,.nav a.on::before{width:28px;background:var(--accent)}
-  .nav a.on{color:var(--accent);font-weight:500}
-  .social{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:32px}
-  .status{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:99px;margin-bottom:20px;width:fit-content}
+  .nav a.on{color:var(--accent);font-weight:600}
+  .social{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:99px;margin-bottom:16px;width:fit-content}
   .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
   @keyframes pulse{50%{opacity:.35}}
 
   /* ---------- sections ---------- */
-  section{padding:8px 0 56px;border-bottom:1px solid var(--line);margin-bottom:48px}
-  section:last-of-type{border:0}
-  .eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600}
-  h2{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.2;margin-bottom:24px}
+  section{padding:8px 0 54px;border-bottom:1px solid var(--line);margin-bottom:46px}
+  section:last-of-type{border:0;margin-bottom:0}
+  .eyebrow{font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:700}
+  h2{font-family:var(--serif);font-weight:500;font-size:31px;line-height:1.22;margin-bottom:18px}
   h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.3}
-  p{margin-bottom:14px}
-  .lead{font-family:var(--serif);font-size:23px;line-height:1.5;margin-bottom:22px}
+  p{margin-bottom:13px}
+  .lead{font-family:var(--serif);font-size:22.5px;line-height:1.48;margin-bottom:20px;color:var(--ink)}
   .muted{color:var(--soft)}
-  .small{font-size:14px}
+  .small{font-size:13.5px}
 
-  /* now: doing / learning / reading */
-  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-  .now div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px}
-  .now b{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);display:block;margin-bottom:8px}
-  .now p{font-size:14.5px;margin:0;line-height:1.55}
+  /* ---------- highlight strip / principles ---------- */
+  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .now div{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:16px 17px}
+  .now b{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--warm);display:block;margin-bottom:6px}
+  .now p{font-size:13.8px;margin:0;line-height:1.52}
 
-  /* attention demo */
-  .attn{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-top:8px}
-  .attn .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
-  .toggle button{font:500 13px var(--sans);border:0;background:none;padding:6px 14px;border-radius:99px;cursor:pointer;color:var(--soft)}
+  /* ---------- KPI stat grid ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 22px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+  .kpi .num{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--accent);line-height:1.15;margin-bottom:4px}
+  .kpi .lbl{font-size:12.2px;color:var(--soft);line-height:1.38}
+
+  /* ---------- architecture flow ---------- */
+  .arch-box{background:var(--subtle);border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin:13px 0}
+  .arch-label{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+  .arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:11.8px;color:var(--ink)}
+  .arch-step{background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:6px;line-height:1.4}
+  .arch-arrow{color:var(--warm);font-weight:700}
+
+  /* ---------- why / method two-column grid ---------- */
+  .design-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 14px}
+  .design-col{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .design-col b{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;color:var(--warm)}
+  .design-col.method b{color:var(--accent)}
+  .design-col p{font-size:13.6px;line-height:1.54;margin:0;color:var(--ink)}
+
+  /* ---------- attention demo ---------- */
+  .attn{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:16px}
+  .attn .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+  .toggle button{font:500 12.5px var(--sans);border:0;background:none;padding:5px 13px;border-radius:99px;cursor:pointer;color:var(--soft)}
   .toggle button.on{background:var(--accent);color:#fff}
-  .sent{font-family:"Noto Serif SC",serif;font-size:24px;line-height:2.1;display:flex;flex-wrap:wrap;gap:4px}
-  .tok{padding:0 5px;border-radius:4px;position:relative;transition:background-color .45s, color .45s}
+  .sent{font-family:"Noto Serif SC",serif;font-size:23px;line-height:2.05;display:flex;flex-wrap:wrap;gap:4px}
+  .tok{padding:0 5px;border-radius:4px;position:relative;transition:background-color .4s,color .4s}
   .tok:hover::after{content:attr(data-w);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:500 11px var(--sans);background:var(--ink);color:#fff;padding:2px 6px;border-radius:4px;white-space:nowrap}
-  .gloss{font-size:14px;color:var(--soft);margin-top:10px;font-style:italic;font-family:var(--serif)}
-  .attn .note{font-size:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .gloss{font-size:13.5px;color:var(--soft);margin-top:8px;font-style:italic;font-family:var(--serif)}
+  .attn .note{font-size:13.5px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 
-  /* timeline */
+  /* ---------- filter bar & project cards ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .filter-btn{font:500 12.5px var(--sans);padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--soft);cursor:pointer;transition:all .18s}
+  .filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .proj{display:grid;gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:24px 26px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(29,35,48,.22)}
+  .card.hidden{display:none}
+  .card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+  .pill{font-size:11.5px;color:var(--warm);background:var(--warm-soft);padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .metrics-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .metric-badge{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:7px}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--soft);border:1px solid var(--line);padding:2px 9px;border-radius:99px;background:var(--bg)}
+  .links{display:flex;gap:14px;font-size:13px;font-weight:600}
+
+  .compact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .mini-card{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:17px 18px;display:flex;flex-direction:column;justify-content:space-between}
+  .mini-card h4{font-family:var(--serif);font-size:17.5px;font-weight:500;margin:6px 0 8px}
+  .mini-card p{font-size:13.3px;color:var(--soft);line-height:1.5;margin-bottom:10px}
+
+  /* ---------- timeline ---------- */
   .tl{list-style:none;position:relative;padding-left:26px}
   .tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
-  .tl li{position:relative;margin-bottom:28px}
-  .tl li::before{content:"";position:absolute;left:-26px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl li{position:relative;margin-bottom:24px}
+  .tl li:last-child{margin-bottom:0}
+  .tl li::before{content:"";position:absolute;left:-26px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
   .tl li.cur::before{background:var(--accent)}
-  .when{font-size:13px;color:var(--soft);letter-spacing:.3px}
-  .tl h3{margin:2px 0 4px}
-  .tl p{font-size:15px;margin:0}
+  .when{font-size:12.5px;color:var(--soft);letter-spacing:.3px;font-weight:500}
+  .tl h3{margin:2px 0 4px;font-size:19.5px}
+  .tl p{font-size:14.3px;margin:0;color:var(--soft)}
 
-  /* courses */
-  .courses{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-  .course{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .course code{font:500 12px var(--sans);color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:5px;height:fit-content;white-space:nowrap}
-  .course div{font-size:15px;line-height:1.45}
-  .course span{display:block;font-size:13px;color:var(--soft)}
+  /* ---------- courses ---------- */
+  .courses{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .course{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .course code{font:500 11.5px var(--mono);color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:5px;height:fit-content;white-space:nowrap}
+  .course div{font-size:14.3px;line-height:1.42;font-weight:500}
+  .course span{display:block;font-size:12.6px;color:var(--soft);font-weight:400;margin-top:2px}
 
-  /* projects */
-  .proj{display:grid;gap:18px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;transition:transform .2s,box-shadow .2s}
-  .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(29,35,48,.25)}
-  .card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-  .card p{font-size:15px;margin:8px 0 12px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tags span{font-size:12px;color:var(--soft);border:1px solid var(--line);padding:2px 9px;border-radius:99px}
-  .pill{font-size:12px;color:var(--warm);font-weight:500}
-
-  /* photos */
+  /* ---------- photos & contact ---------- */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .gallery figure{margin:0}
   .gallery .img{aspect-ratio:4/5;border-radius:8px;overflow:hidden;object-fit:cover;width:100%}
   .gallery figure.wide{grid-column:span 2}
   .gallery figure.wide .img{aspect-ratio:8/5}
-  figcaption{font-size:13px;color:var(--soft);margin-top:8px;display:flex;gap:6px}
+  figcaption{font-size:12.5px;color:var(--soft);margin-top:7px;display:flex;gap:6px}
   figcaption b{color:var(--ink);font-weight:500}
 
-  /* contact */
-  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
-  .contact-grid a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:16px 18px;color:var(--ink)}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+  .contact-grid a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:15px 16px;color:var(--ink);font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
   .contact-grid a:hover{border-color:var(--accent)}
-  .contact-grid small{display:block;font-size:12px;color:var(--soft);letter-spacing:1px;text-transform:uppercase}
-  footer{font-size:13px;color:var(--soft);margin-top:10px}
+  .contact-grid small{display:block;font-size:11px;color:var(--soft);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+  footer{font-size:12.5px;color:var(--soft);margin-top:34px}
 
-  @media (max-width:980px){
+  @media (max-width:1020px){
     .wrap{grid-template-columns:1fr}
-    aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:36px 24px}
-    .nav{flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+    aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px 24px}
+    .nav{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
     .nav a::before{display:none}
-    main{padding:40px 24px 64px}
-    .now,.courses,.contact-grid{grid-template-columns:1fr}
+    main{padding:36px 22px 64px}
+    .now,.design-grid,.courses,.compact-grid{grid-template-columns:1fr}
+    .kpi-grid,.contact-grid{grid-template-columns:1fr 1fr}
     .gallery{grid-template-columns:1fr 1fr}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -131,22 +166,23 @@
 
 <aside>
   <img class="portrait" src="photos/portrait.jpg" alt="Portrait of Wang Yinuo" onerror="this.outerHTML='<div class=&quot;portrait ph&quot;>portrait.jpg</div>'">
-  <span class="status">Open to full-time roles · 2027</span>
+  <span class="status">Open to 2027 roles · CN / MY</span>
   <div class="name">Wang Yinuo</div>
   <div class="cn">王艺诺 · Yenak</div>
-  <p class="role">MSc Computer Science, Universiti Putra Malaysia.<br>Data analytics · NLP · Java backend.</p>
+  <p class="role">MSc Computer Science @ UPM (CGPA 3.81).<br>AI &amp; Cited RAG · SQL &amp; Experimentation · Java Backend.</p>
   <ul class="nav" id="nav">
     <li><a href="#about">About</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#journey">Education & Experience</a></li>
+    <li><a href="#projects">Projects &amp; Architecture</a></li>
+    <li><a href="#research">MSc Thesis Research</a></li>
+    <li><a href="#journey">Education &amp; Experience</a></li>
     <li><a href="#courses">Coursework</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#life">Life & Photos</a></li>
+    <li><a href="#life">Life &amp; Photos</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="social">
-    <a href="https://www.linkedin.com/in/wangyenak/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/YinuoWang-CS" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/wangyenak/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://public.tableau.com/app/profile/wang.yinuo7564/vizzes" target="_blank" rel="noopener">Tableau</a>
     <a href="mailto:wangyenak@gmail.com">Email</a>
   </div>
 </aside>
@@ -155,26 +191,327 @@
 
 <section id="about">
   <div class="eyebrow">About</div>
-  <p class="lead">I teach machines to read the messy way people really write — and I turn what they read into decisions.</p>
-  <p>I am a Master of Computer Science student at Universiti Putra Malaysia, graduating in February 2027. My research looks at sentiment analysis of noisy Chinese short texts: social media posts full of slang, typos and emoji.</p>
-  <p>I came to computer science from the humanities. I studied Teaching Chinese as an International Language at Beijing Language and Culture University. Along the way I assisted survey research at Peking University, edited fashion content at Harper's BAZAAR, ran product operations at Sina Weibo, and taught high school Chinese at New Oriental. That path gave me two things I use every day as a data person: a feel for <em>language</em>, and a feel for <em>users</em>.</p>
-  <p>I am looking for full-time roles in data analytics, data science / NLP, or Java backend development, in Malaysia or China.</p>
+  <p class="lead">I build AI, data, and backend systems that refuse to guess — pairing clean architecture with statistical proof.</p>
+  <p>I am a Master of Computer Science candidate at <strong>Universiti Putra Malaysia (UPM, CGPA 3.81 / 4.00)</strong>, graduating in February 2027. My work spans grounded LLM/RAG systems, SQL &amp; Tableau business analytics, statistical experimentation, and concurrency-safe Java Spring Boot services.</p>
+  <p>I came to computer science from language and user-facing product work: I earned my BA in <strong>Teaching Chinese as a Second Language</strong> at Beijing Language and Culture University, assisted large-scale probability-sample surveys at Peking University, fact-checked editorial content at Harper's BAZAAR China, ran product operations at Sina Weibo, and taught high school Chinese at New Oriental. That background shaped how I engineer today: check data leakage first, test against strong baselines, and measure every design choice.</p>
 
   <div class="now">
-    <div><b>Doing</b><p>Building a Chinese review insights platform: MySQL analysis → BERT model API → Spring Boot backend.</p></div>
-    <div><b>Learning</b><p>Java backend in depth — Spring Boot, transactions, and clean API design.</p></div>
-    <div><b>Reading</b><p><em>Effective Java</em> by Joshua Bloch — one item a day.</p></div>
+    <div><b>Engineering Principle</b><p>Every AI output needs a retrieval citation, a read-only guardrail, and a trap-question refusal benchmark.</p></div>
+    <div><b>Statistical Rigor</b><p>Scaffold splits over random splits, SRM checks before z-tests, and Holm / McNemar corrections over raw eyeball diffs.</p></div>
+    <div><b>Languages &amp; Stack</b><p>Python, SQL, Java 21 (Spring Boot), PyTorch, LangChain, MCP, Tableau, Excel · Mandarin (Native), English (Professional), Korean (B2).</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="eyebrow">Selected Engineering &amp; Analytics</div>
+  <h2>System Design, Architecture &amp; Method Choices</h2>
+  <p class="muted" style="margin-bottom:18px">Each project is structured around <strong>verified outcomes</strong>, <strong>end-to-end architecture</strong>, <strong>why the problem matters</strong>, and <strong>why the chosen method beats naive alternatives</strong>.</p>
+
+  <div class="filters" role="tablist" aria-label="Filter projects by track">
+    <button class="filter-btn active" data-f="all">All Projects (9)</button>
+    <button class="filter-btn" data-f="ai">AI, RAG &amp; Agents</button>
+    <button class="filter-btn" data-f="data">Data, SQL, BI &amp; A/B</button>
+    <button class="filter-btn" data-f="ml">ML &amp; Scientific Benchmarks</button>
+    <button class="filter-btn" data-f="backend">Java Backend</button>
+  </div>
+
+  <div class="proj" id="proj-list">
+
+    <!-- 1. RAN Spec RAG -->
+    <article class="card" data-cat="ai">
+      <div class="top">
+        <h3>RAN Spec Assistant: Cited RAG &amp; MCP Server over 3GPP 5G Specifications</h3>
+        <span class="pill">LLM · Hybrid RAG · MCP</span>
+      </div>
+      <div class="metrics-row">
+        <span class="metric-badge">Spec Hit@4: 75% → 100% (v1→v3)</span>
+        <span class="metric-badge">Answer Accuracy: 75% → 90%</span>
+        <span class="metric-badge">Hybrid vs Vector: 84.4% vs 77.5% (Holm p = 0.044)</span>
+        <span class="metric-badge">45 / 45 Trap Questions Refused</span>
+      </div>
+      <div class="arch-box">
+        <span class="arch-label">System Architecture</span>
+        <div class="arch-flow">
+          <span class="arch-step">3GPP .docx Heading &amp; Definition Parser</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Chroma Vector + Custom-Token BM25</span><span class="arch-arrow">→</span>
+          <span class="arch-step">RRF Fusion + Cross-Encoder Rerank</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Clause-Cited LLM (qwen2.5) &amp; FastMCP Server</span>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-col">
+          <b>Why Do This</b>
+          <p>Telecom engineers search dense 3GPP standards (TS 38.300 / 38.401) where generic fixed-window chunking mixes unrelated clauses and ungrounded LLMs fabricate protocol rules. Shipping an MCP tool requires provable citation accuracy and 100% refusal on out-of-spec traps.</p>
+        </div>
+        <div class="design-col method">
+          <b>Why Use This Method</b>
+          <p>Dense embeddings miss exact 3GPP acronyms (<code>gNB-DU</code>, <code>LDPC</code>), while pure BM25 collapses to 5–10% Hit@4 on everyday wording. Clause-aware chunking + Reciprocal Rank Fusion merges both without fragile score scaling, Cross-Encoder (<code>bge-reranker-base</code>) rescues single-retriever hits, and paired Holm-corrected McNemar tests separate real gains from 200-question sampling noise.</p>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>LangChain</span><span>Chroma</span><span>BM25 + RRF</span><span>Cross-Encoder</span><span>FastMCP</span><span>Ollama</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/ran-spec-rag" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Procurement Spend Insights -->
+    <article class="card" data-cat="data ai">
+      <div class="top">
+        <h3>Public Procurement Spend Analytics &amp; Guardrailed Text-to-SQL Assistant</h3>
+        <span class="pill">SQL · Tableau BI · Text-to-SQL</span>
+      </div>
+      <div class="metrics-row">
+        <span class="metric-badge">344,504 PO Lines Reconciled ($5.38B Goods)</span>
+        <span class="metric-badge">39.9% Contract Adoption · ~$105M Savings Opp</span>
+        <span class="metric-badge">Text-to-SQL Accuracy: 66.7% → 88.9%</span>
+        <span class="metric-badge">100% Out-of-Scope Traps Refused</span>
+      </div>
+      <div class="arch-box">
+        <span class="arch-label">System Architecture</span>
+        <div class="arch-flow">
+          <span class="arch-step">344K Raw POs → Python &amp; Excel Reconciliation</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Scope Gate ($150.4B → $5.38B Goods)</span><span class="arch-arrow">→</span>
+          <span class="arch-step">12 SQL CTE / Window Models</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Tableau Drill-Down + Read-Only SQL Agent</span>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-col">
+          <b>Why Do This</b>
+          <p>Enterprise procurement teams lose millions when buyers purchase off-contract ("maverick spend"), yet raw PO exports contain duplicate records, 24,727 unstandardized supplier names, and non-addressable pass-through items that distort headline KPIs.</p>
+        </div>
+        <div class="design-col method">
+          <b>Why Use This Method</b>
+          <p>A naive pass over all $150.44B produced a meaningless "2.2% contract adoption" because 74.2% ($111B) was Medi-Cal health plan contracts in one agency. Scoping to addressable goods (255,824 lines, $5.38B) surfaced $1.64B off-contract leakage in covered categories. For the buyer SQL assistant, injecting business rules, real column values, and 1-retry self-correction over a read-only 30s connection lifted accuracy by +22.2 pp while blocking destructive queries.</p>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>SQL (CTEs, Window Functions)</span><span>Excel</span><span>Tableau</span><span>Text-to-SQL Eval</span></div>
+        <div class="links">
+          <a href="https://public.tableau.com/views/procurement-spend-insights/Dashboard1" target="_blank" rel="noopener">Live Tableau Dashboard ↗</a>
+          <a href="https://github.com/YinuoWang-CS/procurement-spend-insights" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Molecular Property Prediction -->
+    <article class="card" data-cat="ml">
+      <div class="top">
+        <h3>Molecular Property Prediction for Drug Safety: Fingerprints vs. Graph Neural Networks</h3>
+        <span class="pill">Cheminformatics · GNN Benchmark</span>
+      </div>
+      <div class="metrics-row">
+        <span class="metric-badge">Tox21 Scaffold ROC-AUC: 0.781 (RF) vs 0.756 (GCN)</span>
+        <span class="metric-badge">BBBP Scaffold ROC-AUC: 0.717 vs 0.690 (GIN)</span>
+        <span class="metric-badge">+0.236 to +0.248 Random-Split Inflation Exposed</span>
+        <span class="metric-badge">6× Faster Training + Substructure Attribution</span>
+      </div>
+      <div class="arch-box">
+        <span class="arch-label">System Architecture</span>
+        <div class="arch-flow">
+          <span class="arch-step">SMILES → RDKit Canonical Clean</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Zero-Leak Bemis-Murcko Scaffold Split</span><span class="arch-arrow">→</span>
+          <span class="arch-step">2048-bit ECFP4 + Descriptors vs PyG GCN/GIN</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Masked Pos-Weighted BCE &amp; Substructure Map</span>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-col">
+          <b>Why Do This</b>
+          <p>Many molecular ML papers report ~0.95 ROC-AUC on BBBP and Tox21 using random splits that place near-identical chemical analogues in both train and test sets, creating dangerous overconfidence when screening genuinely novel drug scaffolds.</p>
+        </div>
+        <div class="design-col method">
+          <b>Why Use This Method</b>
+          <p>Bemis-Murcko scaffold splitting enforces 0 shared ring cores between train and test, exposing a +0.248 inflation gap. On Tox21 (12 assays, 17% missing labels), replacing naive <code>NaN→0</code> imputation with masked per-task positive-weighted BCE stops teaching the model that "untested means non-toxic", while Morgan ECFP4 + Random Forest beats over-parameterized GNNs on thousand-molecule datasets and maps predictions directly back to toxic substructures.</p>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="tags"><span>PyTorch Geometric</span><span>RDKit</span><span>GCN &amp; GIN</span><span>scikit-learn</span><span>ROC-AUC &amp; PR-AUC</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/molecular-property-prediction" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Cookie Cats A/B Test -->
+    <article class="card" data-cat="data">
+      <div class="top">
+        <h3>A/B Test on 90,188 Players: Should Cookie Cats Move Its Progression Gate?</h3>
+        <span class="pill">Product Experimentation · Statistics</span>
+      </div>
+      <div class="metrics-row">
+        <span class="metric-badge">90,188 Players Analyzed (MDE = 0.74 pp)</span>
+        <span class="metric-badge">7-Day Retention: 19.02% → 18.20% (−0.82 pp)</span>
+        <span class="metric-badge">Holm-Adjusted p = 0.005</span>
+        <span class="metric-badge">Decision: Do Not Ship</span>
+      </div>
+      <div class="arch-box">
+        <span class="arch-label">Experimentation Pipeline</span>
+        <div class="arch-flow">
+          <span class="arch-step">Outlier Audit &amp; Chi² SRM Check</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Statistical Power &amp; MDE Sizing</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Z-Tests + 10K Bootstrap + Mann-Whitney U</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Holm FWER Correction → Ship Decision</span>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-col">
+          <b>Why Do This</b>
+          <p>Delaying a mobile game's first forced pause from level 30 to level 40 intuitively feels less frustrating, but shipping product changes without sample-ratio diagnostics and multiple-testing control risks silent long-term player churn.</p>
+        </div>
+        <div class="design-col method">
+          <b>Why Use This Method</b>
+          <p>Pre-test chi-square SRM diagnostics flagged a 49.6% vs. 50.4% split imbalance (p = 0.009) before metric testing; 10,000-sample bootstrap intervals verified binomial z-tests without normality assumptions; Mann-Whitney U handled heavy right-skewed game rounds; and Holm step-down correction controlled family-wise error across D1 retention, D7 retention, and rounds played—confirming ~820 lost weekly players per 100K installs.</p>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>SciPy</span><span>statsmodels</span><span>Bootstrap</span><span>Holm Correction</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/ab-test-cookie-cats" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Chinese Review Insights -->
+    <article class="card" data-cat="data">
+      <div class="top">
+        <h3>Chinese E-Commerce Review Insights Pipeline (62,742 Reviews)</h3>
+        <span class="pill">Text Analytics · SQL · Tableau</span>
+      </div>
+      <div class="metrics-row">
+        <span class="metric-badge">62,774 → 62,742 Clean Reviews (10 Categories)</span>
+        <span class="metric-badge">13 Complaint Themes · 5-Table SQL Schema</span>
+        <span class="metric-badge">Tablet After-Sales Gap: 22.9% vs 4.3% (+18.6 pp)</span>
+        <span class="metric-badge">72% Negative Rate in ≤10-Char Reviews</span>
+      </div>
+      <div class="arch-box">
+        <span class="arch-label">System Architecture</span>
+        <div class="arch-flow">
+          <span class="arch-step">Raw CSV → Dedup &amp; Noise Flags</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Jieba Segmentation &amp; 13-Theme Tagging</span><span class="arch-arrow">→</span>
+          <span class="arch-step">5-Table Schema (SQLite &amp; MariaDB)</span><span class="arch-arrow">→</span>
+          <span class="arch-step">10 Window-Function SQL Queries → Tableau</span>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-col">
+          <b>Why Do This</b>
+          <p>Aggregate star ratings cannot tell operations teams whether negative reviews stem from logistics, hidden installation fees, or post-purchase support—and public NLP corpora often contain artificial class balancing that skews naive BI dashboards.</p>
+        </div>
+        <div class="design-col method">
+          <b>Why Use This Method</b>
+          <p>Sampling diagnostics revealed 7 of 10 categories were artificially balanced 50/50 positive/negative. Instead of reporting distorted negative shares, SQL CTEs and <code>ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY neg_pct - pos_pct DESC)</code> rank within-category mention-rate differentials (pp), verified identically on both SQLite 3 and MariaDB 10.11.</p>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="tags"><span>Python (pandas, jieba)</span><span>SQL (SQLite / MySQL)</span><span>Window Functions</span><span>Tableau</span></div>
+        <div class="links">
+          <a href="https://public.tableau.com/app/profile/wang.yinuo7564/viz/ChineseReviewInsights/Overview" target="_blank" rel="noopener">Live Tableau Dashboard ↗</a>
+          <a href="https://github.com/YinuoWang-CS/chinese-review-insights" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Mini Wallet -->
+    <article class="card" data-cat="backend">
+      <div class="top">
+        <h3>Mini Wallet Backend: Concurrency-Safe Double-Entry Ledger Service</h3>
+        <span class="pill">Java 21 · Spring Boot 3.5 · MySQL 8</span>
+      </div>
+      <div class="metrics-row">
+        <span class="metric-badge">10 RESTful Endpoints + JWT / BCrypt Auth</span>
+        <span class="metric-badge">8 Threads × 100 Concurrent Transfers: 0 Deadlocks</span>
+        <span class="metric-badge">0 Cent Drift · 100% Double-Entry Reconciled</span>
+        <span class="metric-badge">Idempotency-Key + Flyway + Docker Compose</span>
+      </div>
+      <div class="arch-box">
+        <span class="arch-label">System Architecture</span>
+        <div class="arch-flow">
+          <span class="arch-step">JWT Security Filter</span><span class="arch-arrow">→</span>
+          <span class="arch-step">Idempotency Replay / 409 Check</span><span class="arch-arrow">→</span>
+          <span class="arch-step">ID-Sorted SELECT FOR UPDATE Locks</span><span class="arch-arrow">→</span>
+          <span class="arch-step">DEBIT/CREDIT Double-Entry Ledger (MySQL 8)</span>
+        </div>
+      </div>
+      <div class="design-grid">
+        <div class="design-col">
+          <b>Why Do This</b>
+          <p>Financial transfer APIs fail subtly under real traffic: concurrent withdrawals overdraw balances, simultaneous <code>A→B</code> and <code>B→A</code> transfers deadlock the database, and client retries trigger duplicate charges.</p>
+        </div>
+        <div class="design-col method">
+          <b>Why Use This Method</b>
+          <p><code>BigDecimal</code> + <code>DECIMAL(19,2)</code> eliminates floating-point rounding; acquiring pessimistic row locks strictly in ascending <code>account_id</code> order breaks circular lock wait; a composite unique constraint <code>(user_id, idempotency_key)</code> guarantees exactly-once execution; and pairing every movement with equal <code>DEBIT</code>/<code>CREDIT</code> entries against a <code>SYSTEM</code> account makes every balance auditable.</p>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="tags"><span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Data JPA</span><span>MySQL 8</span><span>Flyway</span><span>JUnit 5</span><span>Docker</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/mini-wallet" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Additional Research & Course Engineering Projects -->
+  <div class="compact-grid">
+    <div class="mini-card" data-cat="ml">
+      <div>
+        <span class="pill">30-Run Controlled Study</span>
+        <h4>SVR Tuning: DE vs. GA vs. Random Search</h4>
+        <p><strong>Sole developer.</strong> Fixed a 512-evaluation budget × 30 runs on UCI building heating load: cut test RMSE <strong>2.15 → 0.47 kWh/m²</strong> (R² = 0.998), while Holm-corrected Mann-Whitney U tests (p ≥ 0.14) proved DE &amp; GA did not beat <strong>6× faster</strong> Random Search.</p>
+      </div>
+      <div class="tags"><span>Metaheuristics</span><span>scikit-learn</span><span>Mann-Whitney U</span></div>
+    </div>
+
+    <div class="mini-card" data-cat="ml">
+      <div>
+        <span class="pill">Project Lead · 445K Records</span>
+        <h4>Heart Disease Risk Screening App</h4>
+        <p>Built on 445,132 CDC BRFSS records: hybrid Pearson + Decision-Tree feature selection (40 → 16 dims) and <code>SMOTENC</code> for imbalance; <code>GridSearchCV</code> SVM reached <strong>0.85 AUC-ROC</strong>, deployed via Streamlit.</p>
+      </div>
+      <div class="links"><a href="https://github.com/YinuoWang-CS/Heart-Disease-Prediction" target="_blank" rel="noopener">GitHub Repo ↗</a></div>
+    </div>
+
+    <div class="mini-card" data-cat="data">
+      <div>
+        <span class="pill">Sole Developer · Data Mining</span>
+        <h4>Amazon India Review Analytics</h4>
+        <p>Custom unnesting pipeline extracted 8,927 valid reviews from 20,336 nested records, flagged a <strong>25% negative outlier</strong> in Home Improvement, and cut rating prediction error to <strong>MAE 0.172</strong> (+80% R² over linear baseline) with a Chart.js dashboard.</p>
+      </div>
+      <div class="tags"><span>pandas</span><span>Random Forest</span><span>Chart.js</span></div>
+    </div>
   </div>
 </section>
 
 <section id="research">
-  <div class="eyebrow">Research</div>
-  <h2>Reading noisy Chinese text, sparsely</h2>
-  <p>Most attention models spread a little weight over every word, even the noise. My thesis replaces softmax with <strong>Sparsemax</strong> on top of a lightweight BERT, so the model can give <em>exactly zero</em> weight to words that do not matter. The result is a smaller model, and its attention doubles as an explanation.</p>
+  <div class="eyebrow">Master's Thesis · UPM</div>
+  <h2>Lightweight, Interpretable Sentiment Analysis of Noisy Chinese Short Texts</h2>
+  <p>Published Chinese sentiment architectures frequently stack topic models and recurrent layers atop BERT without multi-seed statistical testing. In my thesis (supervised by <strong>Dr. Hazlina Binti Hamdan</strong>), I re-implemented the stacked <code>BERT + CTM + Bi-GRU + Attention</code> architecture of Xiao &amp; Luo (2024, <em>IEEE Access</em>) in PyTorch, audited the benchmark data, and proposed a stripped-down <strong>BERT + Sparsemax</strong> architecture.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">11.7%</div><div class="lbl">Train–test leakage found &amp; fixed in official SMP2020-EWECT (32,475 clean posts)</div></div>
+    <div class="kpi"><div class="num">≤ 0.29 pt</div><div class="lbl">Macro-F1 spread across all 7 fine-tuned ablation configs × 3 seeds</div></div>
+    <div class="kpi"><div class="num">9.1× / 17.9×</div><div class="lbl">Faster batch / single-post inference with non-inferior Macro-F1</div></div>
+    <div class="kpi"><div class="num">55–72%</div><div class="lbl">Top attention weights landing on punctuation vs. 11.7% random baseline</div></div>
+  </div>
+
+  <div class="design-grid">
+    <div class="design-col">
+      <b>Why Do This &amp; Architecture</b>
+      <p>Social-media posts mix slang, emojis, and repeated punctuation where softmax spreads non-zero weight across every noise token. Replacing the heavy CTM topic model + Bi-GRU stack with <code>BERT Encoder → Exact-Zero Sparsemax Attention Pooling → Classifier</code> projects token scores onto the probability simplex so irrelevant tokens receive <em>exact zero</em> weight.</p>
+    </div>
+    <div class="design-col method">
+      <b>Why Use This Evaluation Method</b>
+      <p>Rather than claiming single-seed point wins, I used Bonferroni-corrected Welch t-tests, McNemar tests, and formal one-sided 95% non-inferiority bounds (−0.24 / −0.47 vs. a 2-point margin), paired with token erasure tests and a blind 3-rater human study (Krippendorff's α) to test whether sparse weights truly explain sentiment.</p>
+    </div>
+  </div>
 
   <div class="attn" aria-label="Interactive comparison of softmax and sparsemax attention">
     <div class="head">
-      <span class="small muted">Try it — which words does the model look at?</span>
+      <span class="small muted">Interactive Demo — toggle Softmax vs. Sparsemax token weights on a noisy review:</span>
       <div class="toggle" role="group">
         <button data-m="soft">Softmax</button>
         <button data-m="sparse" class="on">Sparsemax</button>
@@ -182,105 +519,64 @@
     </div>
     <div class="sent" id="sent"></div>
     <div class="gloss">"The delivery was super slow, but the food is really delicious lol!!"</div>
-    <p class="note">With <b id="mname">Sparsemax</b>, <b id="nz">4</b> of <span id="tot"></span> tokens get any attention at all. Hover a word to see its weight. <span class="muted">(Illustrative weights.)</span></p>
+    <p class="note">With <b id="mname">Sparsemax</b>, only <b id="nz">4</b> of <span id="tot"></span> tokens receive non-zero weight—the rest are projected to exact <code>0.00</code>. Hover any token to inspect its weight. <span class="muted">(Illustrative example.)</span></p>
   </div>
-
-  <ul class="tl" style="margin-top:30px">
-    <li class="cur"><span class="when">Ongoing</span><h3>Lightweight BERT + Sparsemax for noisy Chinese short-text sentiment</h3><p class="muted">Supervisor: Dr. Hazlina Binti Hamdan · Proposal defense passed · Four-configuration ablation study in progress</p></li>
-  </ul>
 </section>
 
 <section id="journey">
-  <div class="eyebrow">Education & Experience</div>
-  <h2>From classrooms to code</h2>
+  <div class="eyebrow">Education &amp; Experience</div>
+  <h2>From language &amp; product ops to computer science</h2>
   <ul class="tl">
     <li class="cur">
-      <span class="when">2024 — Feb 2027 · Selangor, Malaysia</span>
-      <h3>Master of Computer Science</h3>
-      <p>Universiti Putra Malaysia (UPM), Faculty of Computer Science and Information Technology</p>
+      <span class="when">Mar 2025 — Feb 2027 · Serdang, Selangor, Malaysia</span>
+      <h3>Master of Computer Science (CGPA 3.81 / 4.00)</h3>
+      <p>Universiti Putra Malaysia (UPM), Faculty of Computer Science and Information Technology · Taught in English.</p>
     </li>
     <li>
-      <span class="when">Aug 2020 — Mar 2021</span>
+      <span class="when">Aug 2020 — Mar 2021 · Changchun, China</span>
       <h3>High School Chinese Teacher</h3>
-      <p>New Oriental — taught high school Chinese classes; explained hard ideas in simple steps and adjusted teaching based on results.</p>
+      <p>New Oriental Education — taught high school Chinese classes, broke complex concepts into structured steps, and tracked class renewal and student retention.</p>
     </li>
     <li>
-      <span class="when">Jul 2019 — Jul 2020</span>
+      <span class="when">Jul 2019 — Jul 2020 · Beijing, China</span>
       <h3>Product Operations</h3>
-      <p>Sina Weibo — worked with user and content data on one of China's largest social platforms.</p>
+      <p>Sina Weibo — tracked post volume, active users, and ad-spend conversion; traced user funnels to pinpoint churn; collaborated with product and engineering teams to launch video, short-drama, and commercial feed tools.</p>
     </li>
     <li>
-      <span class="when">Mar 2017 — Jan 2019 · Internship</span>
+      <span class="when">Jul 2017 — Jul 2018 · Beijing, China · Internship</span>
       <h3>Fashion Editor (Intern)</h3>
-      <p>Harper's BAZAAR China — planned and edited content for a leading fashion media brand.</p>
+      <p>Harper's BAZAAR China — planned fashion and luxury topics, wrote articles and WeChat features, and verified every item's brand, model, and price prior to publication.</p>
     </li>
     <li>
-      <span class="when">Jan 2016 — Jan 2017 · Internship</span>
-      <h3>Research Assistant to a Professor</h3>
-      <p>China National Conditions Research Center, School of Government, Peking University — supported population surveys and social needs surveys, and carried out the data statistics.</p>
+      <span class="when">Jan 2016 — Jan 2017 · Beijing, China · Internship</span>
+      <h3>Professor's Assistant (Intern)</h3>
+      <p>Research Center for Contemporary China (RCCC), Peking University — supported 5+ large probability-sample surveys (questionnaire testing, sampling materials, interviewer training, data compilation) and wrote 5+ bids helping win 3 government and international research projects.</p>
     </li>
     <li>
-      <span class="when">Beijing, China</span>
-      <h3>BA, Teaching Chinese as an International Language</h3>
+      <span class="when">Sep 2015 — Jul 2019 · Beijing, China</span>
+      <h3>Bachelor of Arts in Teaching Chinese as a Second Language</h3>
       <p>Beijing Language and Culture University (BLCU)</p>
     </li>
   </ul>
 </section>
 
 <section id="courses">
-  <div class="eyebrow">Coursework</div>
-  <h2>What I have studied at UPM</h2>
+  <div class="eyebrow">Graduate Coursework</div>
+  <h2>Core Computer Science Modules at UPM</h2>
   <div class="courses">
-    <div class="course"><code>CCS5101</code><div>Programming and Problem-Solving Techniques<span>Java · role-based learning management system</span></div></div>
-    <div class="course"><code>CCS5001</code><div>Database<span>Relational design and SQL</span></div></div>
-    <div class="course"><code>CCS5090</code><div>Research Methods in Computer Science<span>Thesis proposal and research design</span></div></div>
-    <div class="course"><code>CCS5600</code><div>Machine Learning<span>Heart disease risk prediction · Streamlit app</span></div></div>
-    <div class="course"><code>CCS5202</code><div>Big Data Technology<span>Hadoop MapReduce · Random Forest · Tableau</span></div></div>
-    <div class="course"><code>CCS5602</code><div>Massive Data Mining<span>8,927 Amazon India reviews · sentiment and rating prediction</span></div></div>
-    <div class="course"><code>CCS5606</code><div>Advanced Natural Language Processing<span>SMS spam detection with TF-IDF</span></div></div>
-    <div class="course"><code>CCS5608</code><div>Evolutionary Computing<span>DE vs GA for SVR hyperparameter tuning</span></div></div>
-    <div class="course"><code>CCS5204</code><div>Internet of Things<span>Smart plant box · MQTT · ThingsBoard</span></div></div>
-    <div class="course"><code>CCS5500</code><div>Security in Computing<span>Risk management and assessment</span></div></div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="eyebrow">Selected Projects</div>
-  <h2>Things I have built</h2>
-  <div class="proj">
-    <div class="card">
-      <div class="top"><h3>Chinese Review Insights Platform</h3><span class="pill">In progress</span></div>
-      <p>An end-to-end platform that turns Chinese product reviews into business insight, in three stages: MySQL analysis and dashboard → thesis model as an API → Spring Boot backend.</p>
-      <div class="tags"><span>Python</span><span>MySQL</span><span>BERT</span><span>Spring Boot</span></div>
-      <p class="small" style="margin:12px 0 0"><a href="https://github.com/YinuoWang-CS/chinese-review-insights" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Mini Wallet</h3><span class="pill">Java backend</span></div>
-      <p>A wallet API for top-up, transfers and history. Idempotency keys stop duplicate payments; a double-entry ledger keeps balances correct.</p>
-      <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div>
-      <p class="small" style="margin:12px 0 0"><a href="https://github.com/YinuoWang-CS/mini-wallet" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Heart Disease Risk Prediction</h3><span class="pill">Project lead</span></div>
-      <p>Screening tool on 445K CDC BRFSS records. Hybrid feature selection (40 → 16), SMOTENC for imbalance; SVM reached AUC-ROC 0.85. Deployed with Streamlit.</p>
-      <div class="tags"><span>scikit-learn</span><span>SMOTENC</span><span>Streamlit</span></div>
-      <p class="small" style="margin:12px 0 0"><a href="https://github.com/YinuoWang-CS/Heart-Disease-Prediction" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Amazon India Review Analytics</h3><span class="pill">Data mining</span></div>
-      <p>Cleaned 8,927 reviews from 20,336 nested records, found a 25% negative rate in Home Improvement, and predicted ratings with Random Forest (R² +80% over baseline).</p>
-      <div class="tags"><span>pandas</span><span>TextBlob</span><span>Chart.js</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>DE vs GA for SVR Tuning</h3><span class="pill">Research paper</span></div>
-      <p>Compared two evolutionary algorithms over 30 runs with statistical tests. Tuning cut heating-load prediction error about 4.5×.</p>
-      <div class="tags"><span>Python</span><span>Metaheuristics</span><span>Statistics</span></div>
-    </div>
+    <div class="course"><code>CCS5606</code><div>Advanced Natural Language Processing<span>Text representation, transformers &amp; classification</span></div></div>
+    <div class="course"><code>CCS5602</code><div>Massive Data Mining<span>Large-scale review mining &amp; rating regression</span></div></div>
+    <div class="course"><code>CCS5600</code><div>Machine Learning<span>445K CDC clinical risk screening &amp; Streamlit deployment</span></div></div>
+    <div class="course"><code>CCS5608</code><div>Evolutionary Computing<span>30-run DE vs. GA vs. Random Search SVR study</span></div></div>
+    <div class="course"><code>CCS5202</code><div>Big Data Technology<span>Hadoop MapReduce, Random Forest (81.56%) &amp; Tableau</span></div></div>
+    <div class="course"><code>CCS5001</code><div>Database Systems<span>Relational modeling, normalization &amp; analytical SQL</span></div></div>
+    <div class="course"><code>CCS5101</code><div>Programming &amp; Problem-Solving<span>Java OOP · role-based Learning Management System</span></div></div>
+    <div class="course"><code>CCS5204</code><div>Internet of Things<span>Sensor telemetry · Python · MQTT · ThingsBoard</span></div></div>
   </div>
 </section>
 
 <section id="life">
-  <div class="eyebrow">Life & Photos</div>
+  <div class="eyebrow">Life &amp; Photos</div>
   <h2>Away from the keyboard</h2>
   <p class="muted">Winters up north, campus nights, and slow afternoons.</p>
   <div class="gallery">
@@ -294,21 +590,22 @@
 
 <section id="contact">
   <div class="eyebrow">Contact</div>
-  <h2>Let's talk</h2>
-  <p>Hiring for data, NLP or backend roles? I would be glad to hear from you.</p>
+  <h2>Let's connect</h2>
+  <p>Hiring for AI/RAG engineering, data analytics / data science, or Java backend roles starting in 2027? I would love to talk.</p>
   <div class="contact-grid">
     <a href="mailto:wangyenak@gmail.com"><small>Email</small>wangyenak@gmail.com</a>
     <a href="https://www.linkedin.com/in/wangyenak/" target="_blank" rel="noopener"><small>LinkedIn</small>in/wangyenak</a>
     <a href="https://github.com/YinuoWang-CS" target="_blank" rel="noopener"><small>GitHub</small>YinuoWang-CS</a>
+    <a href="https://public.tableau.com/app/profile/wang.yinuo7564/vizzes" target="_blank" rel="noopener"><small>Tableau Public</small>wang.yinuo7564</a>
   </div>
-  <footer style="margin-top:40px">© 2026 Wang Yinuo 王艺诺 · Kuala Lumpur</footer>
+  <footer>© 2026 Wang Yinuo 王艺诺 · Seri Kembangan, Selangor, Malaysia</footer>
 </section>
 
 </main>
 </div>
 
 <script>
-  // Attention demo: same noisy review, two ways of spreading attention.
+  // Interactive Softmax vs. Sparsemax attention demo
   const toks = ["外卖","送","得","超","慢","，","但","是","菜","真","的","好","吃","hhh","！！"];
   const soft = [.06,.05,.03,.07,.12,.02,.08,.03,.09,.06,.03,.15,.11,.05,.05];
   const sparse=[0,0,0,0,.21,0,.17,0,.14,0,0,.48,0,0,0];
@@ -331,11 +628,23 @@
   });
   paint('sparse');
 
-  // Highlight the current section in the sidebar
+  // Project track filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+      const f=btn.dataset.f;
+      document.querySelectorAll('#proj-list .card, .compact-grid .mini-card').forEach(card=>{
+        const cats=(card.dataset.cat||'').split(/\s+/);
+        card.classList.toggle('hidden', f!=='all' && !cats.includes(f));
+      });
+    };
+  });
+
+  // Highlight active section in sidebar
   const links=[...document.querySelectorAll('#nav a')];
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting) links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));
-  }),{rootMargin:'-40% 0px -55% 0px'});
+  }),{rootMargin:'-35% 0px -55% 0px'});
   document.querySelectorAll('main section').forEach(s=>io.observe(s));
 </script>
 </body>
