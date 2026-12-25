@@ -222,7 +222,7 @@
   <p class="muted" style="margin-bottom:18px">Each card starts with the <strong>measured results</strong>. Open it to see the <strong>architecture</strong>, <strong>why the problem matters</strong>, and <strong>why this method was chosen</strong>.</p>
 
   <div class="filters" role="tablist" aria-label="Filter projects by track">
-    <button class="filter-btn active" data-f="all">All Projects (16)</button>
+    <button class="filter-btn active" data-f="all">All Projects (18)</button>
     <button class="filter-btn" data-f="ai">AI, RAG &amp; NLP</button>
     <button class="filter-btn" data-f="data">Data, SQL, BI &amp; A/B</button>
     <button class="filter-btn" data-f="platform">Data Pipelines &amp; MLOps</button>
@@ -272,6 +272,50 @@
         <div class="tags"><span>Python</span><span>LangChain</span><span>Chroma</span><span>BM25 + RRF</span><span>Cross-Encoder</span><span>FastMCP</span><span>Ollama</span></div>
         <div class="links">
           <a href="https://github.com/YinuoWang-CS/ran-spec-rag" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="wallet-support-agent" data-cat="ai">
+      <div class="top">
+        <h3>Wallet Support AI Agent with Human Approval</h3>
+        <span class="pill">LangGraph · Agent Evaluation</span>
+      </div>
+      <p class="sum">A support agent that can act, not only chat: it answers policy questions, looks up payments, freezes cards and requests refunds. Every change to an account waits for a person to approve it.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">Test Scenarios Passed: 51% → 86% (v1→v2)</span>
+        <span class="metric-badge">82% on 38 Held-Out Scenarios</span>
+        <span class="metric-badge">Same Prompts Without Code Checks: 44%</span>
+        <span class="metric-badge">Policy Search Hit@1: 72.9% → 94.3%</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">Mask Card Numbers → Route</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Code Looks Up the Facts</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Role Agent Picks a Tool</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Rule Check + Human Approval</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Check the Answer Before Sending</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>The hard part is not answering, but what happens when the model is wrong. The first version did worse than a keyword bot (51% vs 67%) and refunded the wrong payment 14 times across two designs.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>If code can guarantee something, it is not left to the model. Code looks up the facts, checks that the customer really mentioned the payment, and blocks “done” when nothing was done. Reading the answers also showed that the grader was wrong: it passed “Refund approved” when no refund existed, so the rules were fixed and every version was scored again. Still open: 28 of the 42 remaining failures come from sending a question to the wrong role.</p>
+          </div>
+        </div>
+        <figure class="shot"><img src="projects/wallet-approval.webp" width="1500" height="838" alt="Chat page where a refund request is paused and buttons ask a staff member to approve or decline it" loading="lazy"><figcaption>A refund waits for a staff member to approve it. Demo data, interface in Chinese.</figcaption></figure>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>LangGraph</span><span>Qwen2.5</span><span>BM25</span><span>LoRA</span><span>FastAPI</span><span>SQLite</span><span>Docker</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/wallet-support-agent" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
     </article>
@@ -409,6 +453,50 @@
         <div class="tags"><span>TypeScript</span><span>React</span><span>NestJS</span><span>C# / .NET</span><span>C++17</span><span>PostgreSQL</span><span>Redis</span><span>Playwright</span></div>
         <div class="links">
           <a href="https://github.com/YinuoWang-CS/factory-maintenance-system" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="product-search-ranking" data-cat="ml ai">
+      <div class="top">
+        <h3>Product Search Ranking on 43K Products</h3>
+        <span class="pill">Information Retrieval · Learning to Rank</span>
+      </div>
+      <p class="sum">Search for “turquoise chair” by keywords alone and the second result is a turquoise pillow. This project improves the ranking step by step, and checks every step against human labels from Wayfair.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">nDCG@10: 0.778 → 0.811 (LambdaMART) → 0.835 (+ Neural Scores)</span>
+        <span class="metric-badge">HNSW Written From Scratch: 284× Faster at 430K Items, 82% Recall</span>
+        <span class="metric-badge">480 Real Queries, 233K Human Labels</span>
+        <span class="metric-badge">47 Tests</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">BM25 on 5 Fields + Semantic Vectors</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Merge, Keep 300 Candidates</span><span class="arch-arrow">→</span>
+            <span class="arch-step">21 Ranking Features</span><span class="arch-arrow">→</span>
+            <span class="arch-step">LambdaMART</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Top 10 + Reasons</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Most shoppers look only at the first results, so their order matters most. The final test uses 120 queries that no model was trained on.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Two stages: a fast search finds 300 candidates, then a ranking model sorts them. Fine-tuning a bi-encoder and a cross-encoder on 240 queries did not beat the original models, and the project says so. Their scores were still used as features in the best result. Treating unlabeled products as “not relevant” during training mattered more: 0.748 → 0.795 in cross-validation.</p>
+          </div>
+        </div>
+        <figure class="shot"><img src="projects/search-compare.webp" width="1500" height="1345" alt="Two result lists side by side, keyword search and the ranking model, for the same query" loading="lazy"><figcaption>The same search before and after ranking. Interface in Chinese.</figcaption></figure>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>BM25</span><span>LightGBM</span><span>HNSW</span><span>Numba</span><span>PyTorch</span><span>FastAPI</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/product-search-ranking" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
     </article>
