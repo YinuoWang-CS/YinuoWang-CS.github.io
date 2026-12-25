@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wang Yinuo · AI, Data Analytics & Engineering</title>
-<meta name="description" content="Wang Yinuo (王艺诺 · Yenak) — MSc Computer Science at Universiti Putra Malaysia (CGPA 3.81). Cited RAG & MCP systems, SQL & experimentation analytics, NLP research, and Java Spring Boot backend.">
+<meta name="description" content="Wang Yinuo (王艺诺 · Yenak) — MSc Computer Science at Universiti Putra Malaysia (CGPA 3.81). Cited RAG & MCP systems, data pipelines and analytics, MLOps, NLP research, and backend systems in Java and TypeScript.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
   .small{font-size:13.5px}
 
   /* ---------- highlight strip / principles ---------- */
-  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .now{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
   .now div{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:16px 17px}
   .now b{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--warm);display:block;margin-bottom:6px}
   .now p{font-size:13.8px;margin:0;line-height:1.52}
@@ -100,7 +100,7 @@
   .proj{display:grid;gap:22px}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:24px 26px;transition:transform .2s,box-shadow .2s}
   .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(29,35,48,.22)}
-  .card.hidden{display:none}
+  .card.hidden,.mini-card.hidden{display:none}
   .card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
   .pill{font-size:11.5px;color:var(--warm);background:var(--warm-soft);padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
   .metrics-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
@@ -108,7 +108,20 @@
   .card-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tags span{font-size:11.5px;color:var(--soft);border:1px solid var(--line);padding:2px 9px;border-radius:99px;background:var(--bg)}
-  .links{display:flex;gap:14px;font-size:13px;font-weight:600}
+  .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}
+  .open-all{font:600 12.5px var(--sans);border:0;background:none;color:var(--accent);cursor:pointer;padding:6px 2px;margin-left:auto}
+  .open-all:hover{color:var(--warm)}
+
+  /* ---------- one-line summary, details that open ---------- */
+  .sum{font-size:14.8px;line-height:1.6;margin:0 0 12px}
+  .more summary{display:inline-flex;align-items:center;gap:9px;padding:4px 0;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;list-style:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::before{content:"+";flex:none;width:19px;height:19px;border:1px solid var(--line);border-radius:50%;background:var(--bg);font:500 14px/16px var(--sans);text-align:center}
+  .more[open] summary::before{content:"\2212"}
+  .more summary:hover{color:var(--warm)}
+  .arch-flow + .arch-label{margin-top:11px}
+  .shot{margin:0 0 4px}
+  .shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:9px}
 
   .compact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
   .mini-card{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:17px 18px;display:flex;flex-direction:column;justify-content:space-between}
@@ -169,7 +182,7 @@
   <span class="status">Open to 2027 roles · CN / MY</span>
   <div class="name">Wang Yinuo</div>
   <div class="cn">王艺诺 · Yenak</div>
-  <p class="role">MSc Computer Science @ UPM (CGPA 3.81).<br>AI &amp; Cited RAG · SQL &amp; Experimentation · Java Backend.</p>
+  <p class="role">MSc Computer Science @ UPM (CGPA 3.81).<br>AI &amp; RAG · Data &amp; Analytics · MLOps · Backend.</p>
   <ul class="nav" id="nav">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects &amp; Architecture</a></li>
@@ -192,62 +205,69 @@
 <section id="about">
   <div class="eyebrow">About</div>
   <p class="lead">I build AI, data, and backend systems that refuse to guess — pairing clean architecture with statistical proof.</p>
-  <p>I am a Master of Computer Science candidate at <strong>Universiti Putra Malaysia (UPM, CGPA 3.81 / 4.00)</strong>, graduating in February 2027. My work spans grounded LLM/RAG systems, SQL &amp; Tableau business analytics, statistical experimentation, and concurrency-safe Java Spring Boot services.</p>
+  <p>I am a Master of Computer Science candidate at <strong>Universiti Putra Malaysia (UPM, CGPA 3.81 / 4.00)</strong>, graduating in February 2027. My work spans grounded LLM/RAG systems, SQL &amp; Tableau business analytics, statistical experimentation, Spark &amp; Kafka data pipelines, forecasting with MLOps, and backend systems, from a concurrency-safe Spring Boot wallet to a small database engine written in plain Java.</p>
   <p>I came to computer science from language and user-facing product work: I earned my BA in <strong>Teaching Chinese as a Second Language</strong> at Beijing Language and Culture University, assisted large-scale probability-sample surveys at Peking University, fact-checked editorial content at Harper's BAZAAR China, ran product operations at Sina Weibo, and taught high school Chinese at New Oriental. That background shaped how I engineer today: check data leakage first, test against strong baselines, and measure every design choice.</p>
 
   <div class="now">
     <div><b>Engineering Principle</b><p>Every AI output needs a retrieval citation, a read-only guardrail, and a trap-question refusal benchmark.</p></div>
     <div><b>Statistical Rigor</b><p>Scaffold splits over random splits, SRM checks before z-tests, and Holm / McNemar corrections over raw eyeball diffs.</p></div>
-    <div><b>Languages &amp; Stack</b><p>Python, SQL, Java 21 (Spring Boot), PyTorch, LangChain, MCP, Tableau, Excel · Mandarin (Native), English (Professional), Korean (B2).</p></div>
+    <div><b>Testing Habit</b><p>Plant bugs on purpose, then check that the tests catch them: 18 of 18 in the yield project, 19 of 19 in the data platform, 46 of 48 in the mini database.</p></div>
+    <div><b>Languages &amp; Stack</b><p>Python, SQL, Java 21 (Spring Boot), TypeScript (React, NestJS), PyTorch, LangChain, MCP, Spark, Kafka, dbt, Docker, Kubernetes, Tableau, Excel · Mandarin (Native), English (Professional), Korean (B2).</p></div>
   </div>
 </section>
 
 <section id="projects">
   <div class="eyebrow">Selected Engineering &amp; Analytics</div>
   <h2>System Design, Architecture &amp; Method Choices</h2>
-  <p class="muted" style="margin-bottom:18px">Each project is structured around <strong>verified outcomes</strong>, <strong>end-to-end architecture</strong>, <strong>why the problem matters</strong>, and <strong>why the chosen method beats naive alternatives</strong>.</p>
+  <p class="muted" style="margin-bottom:18px">Each card starts with the <strong>measured results</strong>. Open it to see the <strong>architecture</strong>, <strong>why the problem matters</strong>, and <strong>why this method was chosen</strong>.</p>
 
   <div class="filters" role="tablist" aria-label="Filter projects by track">
-    <button class="filter-btn active" data-f="all">All Projects (9)</button>
-    <button class="filter-btn" data-f="ai">AI, RAG &amp; Agents</button>
+    <button class="filter-btn active" data-f="all">All Projects (16)</button>
+    <button class="filter-btn" data-f="ai">AI, RAG &amp; NLP</button>
     <button class="filter-btn" data-f="data">Data, SQL, BI &amp; A/B</button>
-    <button class="filter-btn" data-f="ml">ML &amp; Scientific Benchmarks</button>
-    <button class="filter-btn" data-f="backend">Java Backend</button>
+    <button class="filter-btn" data-f="platform">Data Pipelines &amp; MLOps</button>
+    <button class="filter-btn" data-f="ml">ML &amp; Statistics</button>
+    <button class="filter-btn" data-f="backend">Backend &amp; Systems</button>
+    <button class="open-all" id="open-all" type="button">Open all details</button>
   </div>
 
   <div class="proj" id="proj-list">
 
-    <!-- 1. RAN Spec RAG -->
-    <article class="card" data-cat="ai">
+    <article class="card" id="ran-spec-rag" data-cat="ai">
       <div class="top">
         <h3>RAN Spec Assistant: Cited RAG &amp; MCP Server over 3GPP 5G Specifications</h3>
         <span class="pill">LLM · Hybrid RAG · MCP</span>
       </div>
+      <p class="sum">Answers questions about 5G standards from the official documents only, and names the clause it used. If the answer is not there, it says so. It also works as an MCP tool in Claude Desktop.</p>
       <div class="metrics-row">
         <span class="metric-badge">Spec Hit@4: 75% → 100% (v1→v3)</span>
         <span class="metric-badge">Answer Accuracy: 75% → 90%</span>
-        <span class="metric-badge">Hybrid vs Vector: 84.4% vs 77.5% (Holm p = 0.044)</span>
         <span class="metric-badge">45 / 45 Trap Questions Refused</span>
+        <span class="metric-badge">Hybrid vs Vector: 84.4% vs 77.5% (Holm p = 0.044)</span>
+        <span class="metric-badge">Prompt-Injection Test: 20 Attacks × 4 Positions</span>
       </div>
-      <div class="arch-box">
-        <span class="arch-label">System Architecture</span>
-        <div class="arch-flow">
-          <span class="arch-step">3GPP .docx Heading &amp; Definition Parser</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Chroma Vector + Custom-Token BM25</span><span class="arch-arrow">→</span>
-          <span class="arch-step">RRF Fusion + Cross-Encoder Rerank</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Clause-Cited LLM (qwen2.5) &amp; FastMCP Server</span>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">3GPP .docx Heading &amp; Definition Parser</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Chroma Vector + Custom-Token BM25</span><span class="arch-arrow">→</span>
+            <span class="arch-step">RRF Fusion + Cross-Encoder Rerank</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Clause-Cited LLM (qwen2.5) &amp; FastMCP Server</span>
+          </div>
         </div>
-      </div>
-      <div class="design-grid">
-        <div class="design-col">
-          <b>Why Do This</b>
-          <p>Telecom engineers search dense 3GPP standards (TS 38.300 / 38.401) where generic fixed-window chunking mixes unrelated clauses and ungrounded LLMs fabricate protocol rules. Shipping an MCP tool requires provable citation accuracy and 100% refusal on out-of-spec traps.</p>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Telecom engineers search dense 3GPP standards (TS 38.300 / 38.401) where generic fixed-window chunking mixes unrelated clauses and ungrounded LLMs fabricate protocol rules. Shipping an MCP tool requires provable citation accuracy and 100% refusal on out-of-spec traps.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Dense embeddings miss exact 3GPP acronyms (<code>gNB-DU</code>, <code>LDPC</code>), while pure BM25 collapses to 5–10% Hit@4 on everyday wording. Clause-aware chunking + Reciprocal Rank Fusion merges both without fragile score scaling, Cross-Encoder (<code>bge-reranker-base</code>) rescues single-retriever hits, and paired Holm-corrected McNemar tests separate real gains from 200-question sampling noise. In the <a href="https://github.com/YinuoWang-CS/ran-spec-rag/tree/main/injection_test" target="_blank" rel="noopener">prompt-injection test</a>, two simple defenses cut followed attacks from 17 to 9 of 80, not a statistically significant drop: bad links were blocked, but false facts still got through.</p>
+          </div>
         </div>
-        <div class="design-col method">
-          <b>Why Use This Method</b>
-          <p>Dense embeddings miss exact 3GPP acronyms (<code>gNB-DU</code>, <code>LDPC</code>), while pure BM25 collapses to 5–10% Hit@4 on everyday wording. Clause-aware chunking + Reciprocal Rank Fusion merges both without fragile score scaling, Cross-Encoder (<code>bge-reranker-base</code>) rescues single-retriever hits, and paired Holm-corrected McNemar tests separate real gains from 200-question sampling noise.</p>
-        </div>
-      </div>
+      </details>
       <div class="card-foot">
         <div class="tags"><span>Python</span><span>LangChain</span><span>Chroma</span><span>BM25 + RRF</span><span>Cross-Encoder</span><span>FastMCP</span><span>Ollama</span></div>
         <div class="links">
@@ -256,37 +276,177 @@
       </div>
     </article>
 
-    <!-- 2. Procurement Spend Insights -->
-    <article class="card" data-cat="data ai">
+    <article class="card" id="ecom-data-platform" data-cat="data platform">
+      <div class="top">
+        <h3>E-Commerce Data Platform on 99K Real Orders</h3>
+        <span class="pill">Spark · Kafka · Airflow · dbt</span>
+      </div>
+      <p class="sum">How much does late delivery upset customers, and who is responsible? A monthly batch and a live stream process real orders from Olist, a Brazilian marketplace, and their totals must agree to the cent.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">6.8% Late Orders → 32% of Bad Reviews</span>
+        <span class="metric-badge">Stream = Batch: 2,979 Orders, R$407,169.06</span>
+        <span class="metric-badge">Customers Without a Location: 24,266 → 280</span>
+        <span class="metric-badge">42 Automated Tests (dbt + Python)</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">Batch · every month, scheduled by Airflow</span>
+          <div class="arch-flow">
+            <span class="arch-step">9 CSV Files → Spark Cleaning + Quarantine</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Monthly Parquet → PostgreSQL</span><span class="arch-arrow">→</span>
+            <span class="arch-step">dbt Models + Data Tests</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Tableau Dashboard</span>
+          </div>
+          <span class="arch-label">Stream · always on</span>
+          <div class="arch-flow">
+            <span class="arch-step">Order Events → Kafka</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Spark Structured Streaming</span><span class="arch-arrow">→</span>
+            <span class="arch-step">PostgreSQL → Grafana</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>On-time orders average 4.29 stars, late ones 2.27. In 72% of late orders the seller had shipped on time, so the delay came after shipping. An answer like this is only useful if people can trust the data behind it.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>To test the stream, one week of orders is replayed with 2% duplicates, 3% late arrivals and 0.5% broken messages. Waiting 60 minutes for late data loses no orders; waiting 10 minutes loses 8. Bad rows go to a quarantine table instead of disappearing. Monthly partitions instead of daily ones cut 634 files to 25 and read time from 4.55 s to 0.22 s.</p>
+          </div>
+        </div>
+        <figure class="shot"><img src="projects/ecom-dashboard.webp" width="1330" height="932" alt="Tableau dashboard with a map of Brazil, average rating by days late, late rate by month, and bad reviews by product category" loading="lazy"><figcaption>The Tableau dashboard. Click a state on the map and the other charts follow.</figcaption></figure>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>Spark</span><span>Kafka</span><span>Airflow</span><span>dbt</span><span>PostgreSQL</span><span>Tableau</span></div>
+        <div class="links">
+          <a href="https://public.tableau.com/app/profile/wang.yinuo7564/viz/olist_delivery_17981198865850/sheet0" target="_blank" rel="noopener">Live Tableau Dashboard ↗</a>
+          <a href="https://github.com/YinuoWang-CS/ecom-data-platform" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="load-forecast-mlops" data-cat="platform ml">
+      <div class="top">
+        <h3>Electricity Load Forecasting with MLOps</h3>
+        <span class="pill">Monitoring · MLflow · Kubernetes</span>
+      </div>
+      <p class="sum">Every morning at 8, forecasts tomorrow's hourly electricity use for the city of Zurich. The harder question comes after launch: how do you notice that the model is wrong, and what do you do then?</p>
+      <div class="metrics-row">
+        <span class="metric-badge">2019 Backtest: 2.14% Error vs 4.13% Baseline</span>
+        <span class="metric-badge">32 Months Replayed Day by Day (2020–2022)</span>
+        <span class="metric-badge">COVID Lockdown Flagged in 2 Days</span>
+        <span class="metric-badge">Update Under Load: 12 → 0 Failed Requests</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">Daily Data Checks</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Score Yesterday + CUSUM Drift Alarm</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Retrain + Exam Against the Live Model</span><span class="arch-arrow">→</span>
+            <span class="arch-step">MLflow Registry with Rollback</span><span class="arch-arrow">→</span>
+            <span class="arch-step">FastAPI + Streamlit on Kubernetes</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Power companies buy tomorrow's electricity today. When Switzerland locked down in March 2020, the error went from 2% to 7% within days, and the model had no way to know.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Five monitoring methods were compared on the real lockdown. CUSUM raised the alarm after 2 days, with 1 false alarm; the popular rule PSI &gt; 0.25 would have raised false alarms on 200 of 440 days. Retraining right after the alarm did not help. A simple 7-day correction did (error 4.88% → 4.08% during the lockdown), but it made things worse in 4 of its 5 automatic uses, so a person decides when to switch it on.</p>
+          </div>
+        </div>
+        <figure class="shot"><img src="projects/forecast-dashboard.webp" width="1500" height="1105" alt="Monitoring dashboard with an alarm message, a button to switch on the correction, and charts of the 7-day error and the accumulated bias" loading="lazy"><figcaption>The third morning of the lockdown: the alarm is on, and the correction is offered. Interface in Chinese.</figcaption></figure>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>LightGBM</span><span>MLflow</span><span>FastAPI</span><span>Streamlit</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/load-forecast-mlops" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="factory-maintenance-system" data-cat="backend">
+      <div class="top">
+        <h3>Factory Maintenance System</h3>
+        <span class="pill">React · NestJS · C# · C++</span>
+      </div>
+      <p class="sum">A machine breaks: the sensors raise the alarm, a ticket opens by itself, one technician takes it on a phone, and the manager sees downtime and causes. It runs end to end on simulated machine data.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">94 Automated Tests, From Sensor Code to Browser</span>
+        <span class="metric-badge">Load Test: 50 Users + 4,000 Readings per Second</span>
+        <span class="metric-badge">Data Intake p95: 532 → 283 ms</span>
+        <span class="metric-badge">One Ticket, One Technician: 0 Double Claims</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">C++17 Edge: Sensor Rules</span><span class="arch-arrow">→</span>
+            <span class="arch-step">C# / .NET Gateway: Disk Queue</span><span class="arch-arrow">→</span>
+            <span class="arch-step">NestJS API: PostgreSQL + Redis</span><span class="arch-arrow">→</span>
+            <span class="arch-step">React Web App: Live Updates</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>When faults are reported by phone or on paper, a problem goes unnoticed until the machine stops, two technicians turn up for the same job, and no one can say which machine is the worst.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>The network is expected to fail: the gateway saves each batch to disk before sending it, and the server skips batches it has already seen. A unique index allows one open ticket per fault, even when 10 batches arrive at once. The first load test missed its target because hundreds of requests were waiting for the same four rows; removing two stored columns cut intake p95 by 47%.</p>
+          </div>
+        </div>
+        <figure class="shot"><img src="projects/factory-board.webp" width="1500" height="797" alt="Shop-floor board with four machines and their signal lights, above tickets sorted into waiting, in progress, waiting for parts and to be confirmed" loading="lazy"><figcaption>The shop-floor board: the press on the right has raised an alarm and opened an urgent ticket. Interface in Chinese.</figcaption></figure>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>TypeScript</span><span>React</span><span>NestJS</span><span>C# / .NET</span><span>C++17</span><span>PostgreSQL</span><span>Redis</span><span>Playwright</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/factory-maintenance-system" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="procurement-spend-insights" data-cat="data ai">
       <div class="top">
         <h3>Public Procurement Spend Analytics &amp; Guardrailed Text-to-SQL Assistant</h3>
         <span class="pill">SQL · Tableau BI · Text-to-SQL</span>
       </div>
+      <p class="sum">Where does public money bypass existing contracts, and how much could be saved? Three years of California purchase orders, with a dashboard and an assistant that turns questions into SQL.</p>
       <div class="metrics-row">
         <span class="metric-badge">344,504 PO Lines Reconciled ($5.38B Goods)</span>
         <span class="metric-badge">39.9% Contract Adoption · ~$105M Savings Opp</span>
         <span class="metric-badge">Text-to-SQL Accuracy: 66.7% → 88.9%</span>
         <span class="metric-badge">100% Out-of-Scope Traps Refused</span>
       </div>
-      <div class="arch-box">
-        <span class="arch-label">System Architecture</span>
-        <div class="arch-flow">
-          <span class="arch-step">344K Raw POs → Python &amp; Excel Reconciliation</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Scope Gate ($150.4B → $5.38B Goods)</span><span class="arch-arrow">→</span>
-          <span class="arch-step">12 SQL CTE / Window Models</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Tableau Drill-Down + Read-Only SQL Agent</span>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">344K Raw POs → Python &amp; Excel Reconciliation</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Scope Gate ($150.4B → $5.38B Goods)</span><span class="arch-arrow">→</span>
+            <span class="arch-step">12 SQL CTE / Window Models</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Tableau Drill-Down + Read-Only SQL Agent</span>
+          </div>
         </div>
-      </div>
-      <div class="design-grid">
-        <div class="design-col">
-          <b>Why Do This</b>
-          <p>Enterprise procurement teams lose millions when buyers purchase off-contract ("maverick spend"), yet raw PO exports contain duplicate records, 24,727 unstandardized supplier names, and non-addressable pass-through items that distort headline KPIs.</p>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Enterprise procurement teams lose millions when buyers purchase off-contract ("maverick spend"), yet raw PO exports contain duplicate records, 24,727 unstandardized supplier names, and non-addressable pass-through items that distort headline KPIs.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>A naive pass over all $150.44B produced a meaningless "2.2% contract adoption" because 74.2% ($111B) was Medi-Cal health plan contracts in one agency. Scoping to addressable goods (255,824 lines, $5.38B) surfaced $1.64B off-contract leakage in covered categories. For the buyer SQL assistant, injecting business rules, real column values, and 1-retry self-correction over a read-only 30s connection lifted accuracy by +22.2 pp while blocking destructive queries.</p>
+          </div>
         </div>
-        <div class="design-col method">
-          <b>Why Use This Method</b>
-          <p>A naive pass over all $150.44B produced a meaningless "2.2% contract adoption" because 74.2% ($111B) was Medi-Cal health plan contracts in one agency. Scoping to addressable goods (255,824 lines, $5.38B) surfaced $1.64B off-contract leakage in covered categories. For the buyer SQL assistant, injecting business rules, real column values, and 1-retry self-correction over a read-only 30s connection lifted accuracy by +22.2 pp while blocking destructive queries.</p>
-        </div>
-      </div>
+      </details>
       <div class="card-foot">
         <div class="tags"><span>Python</span><span>SQL (CTEs, Window Functions)</span><span>Excel</span><span>Tableau</span><span>Text-to-SQL Eval</span></div>
         <div class="links">
@@ -296,76 +456,210 @@
       </div>
     </article>
 
-    <!-- 3. Molecular Property Prediction -->
-    <article class="card" data-cat="ml">
+    <article class="card" id="job-mail-tracker" data-cat="ai">
       <div class="top">
-        <h3>Molecular Property Prediction for Drug Safety: Fingerprints vs. Graph Neural Networks</h3>
-        <span class="pill">Cheminformatics · GNN Benchmark</span>
+        <h3>Job Mail Tracker for Chinese and English Emails</h3>
+        <span class="pill">NLP · Sentence Embeddings</span>
       </div>
+      <p class="sum">Who replied, who wants a test, who said no? Reads an exported mailbox and keeps the list of applications up to date. Everything stays on your own computer.</p>
       <div class="metrics-row">
-        <span class="metric-badge">Tox21 Scaffold ROC-AUC: 0.781 (RF) vs 0.756 (GCN)</span>
-        <span class="metric-badge">BBBP Scaffold ROC-AUC: 0.717 vs 0.690 (GIN)</span>
-        <span class="metric-badge">+0.236 to +0.248 Random-Split Inflation Exposed</span>
-        <span class="metric-badge">6× Faster Training + Substructure Attribution</span>
+        <span class="metric-badge">Demo Mailboxes: 247 Emails Filed Automatically, All Correct</span>
+        <span class="metric-badge">181 / 181 Statuses Right After Review (Simple Rules: 75)</span>
+        <span class="metric-badge">Company Names Matched: 78.6% vs 20.9% for Simple Rules</span>
+        <span class="metric-badge">139 Tests</span>
       </div>
-      <div class="arch-box">
-        <span class="arch-label">System Architecture</span>
-        <div class="arch-flow">
-          <span class="arch-step">SMILES → RDKit Canonical Clean</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Zero-Leak Bemis-Murcko Scaffold Split</span><span class="arch-arrow">→</span>
-          <span class="arch-step">2048-bit ECFP4 + Descriptors vs PyG GCN/GIN</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Masked Pos-Weighted BCE &amp; Substructure Map</span>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">Mailbox File → Cleaning</span><span class="arch-arrow">→</span>
+            <span class="arch-step">About a Job? → Which Step?</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Company + Role Matching</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Sure: File It · Unsure: Ask</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Event Log → Status + Funnel</span>
+          </div>
         </div>
-      </div>
-      <div class="design-grid">
-        <div class="design-col">
-          <b>Why Do This</b>
-          <p>Many molecular ML papers report ~0.95 ROC-AUC on BBBP and Tox21 using random splits that place near-identical chemical analogues in both train and test sets, creating dangerous overconfidence when screening genuinely novel drug scaffolds.</p>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>A wrong status is worse than one more question. So the tool acts alone only when it is confident; otherwise it asks, and shows the sentence that mattered most.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>The first version learned from templates and looked great in cross-validation (93%), then got only 31% on new wording. The rebuilt one reaches 76%: 569 individually written practice emails plus multilingual sentence embeddings. It is tested on four sets kept out of training; on 5,000 ordinary emails it raised 24 false alarms. Status is computed from a log of events, so a late “we received your application” cannot overwrite an interview.</p>
+          </div>
         </div>
-        <div class="design-col method">
-          <b>Why Use This Method</b>
-          <p>Bemis-Murcko scaffold splitting enforces 0 shared ring cores between train and test, exposing a +0.248 inflation gap. On Tox21 (12 assays, 17% missing labels), replacing naive <code>NaN→0</code> imputation with masked per-task positive-weighted BCE stops teaching the model that "untested means non-toxic", while Morgan ECFP4 + Random Forest beats over-parameterized GNNs on thousand-molecule datasets and maps predictions directly back to toxic substructures.</p>
-        </div>
-      </div>
+        <figure class="shot"><img src="projects/job-mail-review.webp" width="1500" height="857" alt="Review page with an email on the left, one sentence highlighted in yellow, and buttons for the type of email and the matching application on the right" loading="lazy"><figcaption>When it is unsure, it asks. The yellow sentence is the one the model weighed most. Demo data, interface in Chinese.</figcaption></figure>
+      </details>
       <div class="card-foot">
-        <div class="tags"><span>PyTorch Geometric</span><span>RDKit</span><span>GCN &amp; GIN</span><span>scikit-learn</span><span>ROC-AUC &amp; PR-AUC</span></div>
+        <div class="tags"><span>Python</span><span>multilingual-e5</span><span>ONNX Runtime</span><span>scikit-learn</span><span>FastAPI</span><span>SQLite</span></div>
         <div class="links">
-          <a href="https://github.com/YinuoWang-CS/molecular-property-prediction" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a href="https://github.com/YinuoWang-CS/job-mail-tracker" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
     </article>
 
-    <!-- 4. Cookie Cats A/B Test -->
-    <article class="card" data-cat="data">
+    <article class="card" id="fab-yield-insights" data-cat="data ml">
+      <div class="top">
+        <h3>Semiconductor Yield Analytics</h3>
+        <span class="pill">Control Charts · Statistics · SQL</span>
+      </div>
+      <p class="sum">Searches the data of a real semiconductor line (1,567 units, 590 sensors) for clues about defects, and asks how many can be caught by checking only a few units.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">Date Bug Found and Fixed: 582 of 1,567 Rows</span>
+        <span class="metric-badge">20 Suspicious Sensors → 4 After Removing Time Effects</span>
+        <span class="metric-badge">Check 10% of Units, Catch 36% of Defects</span>
+        <span class="metric-badge">40 Tests + Cross-Check in R</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">Raw CSV → Date Repair, 590 → 446 Sensors</span><span class="arch-arrow">→</span>
+            <span class="arch-step">DuckDB Star Schema + 10 SQL Queries</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Same-Week Tests + Control Charts</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Rolling Retraining → Inspection Plan</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Checking every unit costs too much. And a random train–test split makes a model look better than it would be on a real line: AUC 0.70–0.74 with a random split, 0.59–0.63 when the model only sees the past.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Defects fell over time while many sensors drifted, so the two look related. Comparing good and bad units only within the same week removes that effect. Defects also come in clusters: 17.3% after a bad unit, 5.9% otherwise. Adding this signal raised AUC from 0.61 to 0.68. The test period has only 45 defects, so the range is still wide (0.59–0.77).</p>
+          </div>
+        </div>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>DuckDB</span><span>SQL</span><span>SciPy</span><span>scikit-learn</span><span>LightGBM</span><span>R</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/fab-yield-insights" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="mini-db" data-cat="backend">
+      <div class="top">
+        <h3>Mini Database Written in Java</h3>
+        <span class="pill">Storage Engine · Transactions</span>
+      </div>
+      <p class="sum">A small relational database in about 3,000 lines of Java, with no third-party libraries. Built to understand how a database finds a row fast, survives a power cut and serves many users at once.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">3,600 Simulated Power Cuts: No Committed Data Lost</span>
+        <span class="metric-badge">6,012 Random SQL Statements: Same Answers as SQLite</span>
+        <span class="metric-badge">Group Commit, 2 ms Sync: 426 → 6,733 Commits/s</span>
+        <span class="metric-badge">99 Tests</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">SQL Shell</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Transactions: Locks + Snapshots (MVCC)</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Write-Ahead Log: Group Commit</span><span class="arch-arrow">→</span>
+            <span class="arch-step">B+ Tree on 4 KB Pages</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Backend code relies on promises the database makes: committed money is not lost, and two users cannot overwrite each other. Building a small one shows how those promises are kept, and what they cost.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Changes go to the log first and reach the data file only at a checkpoint, so recovery just replays the log. The first group commit got slower with more threads (4,552 commits per second on 32 threads), because every commit woke up all the waiting threads. Choosing one leader per group raised it to 45,850. The random power cuts also found a real bug: a commit that had worked was reported as failed.</p>
+          </div>
+        </div>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Java 21</span><span>B+ Tree</span><span>Write-Ahead Log</span><span>MVCC</span><span>Deadlock Detection</span><span>JUnit 5</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/mini-db" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="mini-wallet" data-cat="backend">
+      <div class="top">
+        <h3>Mini Wallet Backend: Concurrency-Safe Double-Entry Ledger Service</h3>
+        <span class="pill">Java 21 · Spring Boot 3.5 · MySQL 8</span>
+      </div>
+      <p class="sum">A small wallet service: open an account, deposit, withdraw, transfer. The money must stay correct even when many requests arrive at once, or the same one arrives twice.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">10 RESTful Endpoints + JWT / BCrypt Auth</span>
+        <span class="metric-badge">100 Concurrent Transfers on 8 Threads: 0 Deadlocks</span>
+        <span class="metric-badge">0 Cent Drift · 100% Double-Entry Reconciled</span>
+        <span class="metric-badge">Runs on Docker Compose and Kubernetes</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">JWT Security Filter</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Idempotency Replay / 409 Check</span><span class="arch-arrow">→</span>
+            <span class="arch-step">ID-Sorted SELECT FOR UPDATE Locks</span><span class="arch-arrow">→</span>
+            <span class="arch-step">DEBIT/CREDIT Double-Entry Ledger (MySQL 8)</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Financial transfer APIs fail subtly under real traffic: concurrent withdrawals overdraw balances, simultaneous <code>A→B</code> and <code>B→A</code> transfers deadlock the database, and client retries trigger duplicate charges.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p><code>BigDecimal</code> + <code>DECIMAL(19,2)</code> eliminates floating-point rounding; acquiring pessimistic row locks strictly in ascending <code>account_id</code> order breaks circular lock wait; a composite unique constraint <code>(user_id, idempotency_key)</code> guarantees exactly-once execution; and pairing every movement with equal <code>DEBIT</code>/<code>CREDIT</code> entries against a <code>SYSTEM</code> account makes every balance auditable. On Kubernetes, the setup was then broken in three ways on purpose, and each fault was found and fixed with <code>kubectl</code>.</p>
+          </div>
+        </div>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Data JPA</span><span>MySQL 8</span><span>Flyway</span><span>JUnit 5</span><span>Docker</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/mini-wallet" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="ab-test-cookie-cats" data-cat="data">
       <div class="top">
         <h3>A/B Test on 90,188 Players: Should Cookie Cats Move Its Progression Gate?</h3>
         <span class="pill">Product Experimentation · Statistics</span>
       </div>
+      <p class="sum">A mobile game wants to move its first waiting gate from level 30 to level 40. The test says no: fewer players are still there after a week.</p>
       <div class="metrics-row">
         <span class="metric-badge">90,188 Players Analyzed (MDE = 0.74 pp)</span>
         <span class="metric-badge">7-Day Retention: 19.02% → 18.20% (−0.82 pp)</span>
         <span class="metric-badge">Holm-Adjusted p = 0.005</span>
         <span class="metric-badge">Decision: Do Not Ship</span>
       </div>
-      <div class="arch-box">
-        <span class="arch-label">Experimentation Pipeline</span>
-        <div class="arch-flow">
-          <span class="arch-step">Outlier Audit &amp; Chi² SRM Check</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Statistical Power &amp; MDE Sizing</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Z-Tests + 10K Bootstrap + Mann-Whitney U</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Holm FWER Correction → Ship Decision</span>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">Experimentation Pipeline</span>
+          <div class="arch-flow">
+            <span class="arch-step">Outlier Audit &amp; Chi² SRM Check</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Statistical Power &amp; MDE Sizing</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Z-Tests + 10K Bootstrap + Mann-Whitney U</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Holm FWER Correction → Ship Decision</span>
+          </div>
         </div>
-      </div>
-      <div class="design-grid">
-        <div class="design-col">
-          <b>Why Do This</b>
-          <p>Delaying a mobile game's first forced pause from level 30 to level 40 intuitively feels less frustrating, but shipping product changes without sample-ratio diagnostics and multiple-testing control risks silent long-term player churn.</p>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Delaying a mobile game's first forced pause from level 30 to level 40 intuitively feels less frustrating, but shipping product changes without sample-ratio diagnostics and multiple-testing control risks silent long-term player churn.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Pre-test chi-square SRM diagnostics flagged a 49.6% vs. 50.4% split imbalance (p = 0.009) before metric testing; 10,000-sample bootstrap intervals verified binomial z-tests without normality assumptions; Mann-Whitney U handled heavy right-skewed game rounds; and Holm step-down correction controlled family-wise error across D1 retention, D7 retention, and rounds played—confirming ~820 lost weekly players per 100K installs.</p>
+          </div>
         </div>
-        <div class="design-col method">
-          <b>Why Use This Method</b>
-          <p>Pre-test chi-square SRM diagnostics flagged a 49.6% vs. 50.4% split imbalance (p = 0.009) before metric testing; 10,000-sample bootstrap intervals verified binomial z-tests without normality assumptions; Mann-Whitney U handled heavy right-skewed game rounds; and Holm step-down correction controlled family-wise error across D1 retention, D7 retention, and rounds played—confirming ~820 lost weekly players per 100K installs.</p>
-        </div>
-      </div>
+      </details>
       <div class="card-foot">
         <div class="tags"><span>Python</span><span>SciPy</span><span>statsmodels</span><span>Bootstrap</span><span>Holm Correction</span></div>
         <div class="links">
@@ -374,37 +668,40 @@
       </div>
     </article>
 
-    <!-- 5. Chinese Review Insights -->
-    <article class="card" data-cat="data">
+    <article class="card" id="chinese-review-insights" data-cat="data">
       <div class="top">
         <h3>Chinese E-Commerce Review Insights Pipeline (62,742 Reviews)</h3>
         <span class="pill">Text Analytics · SQL · Tableau</span>
       </div>
+      <p class="sum">What makes customers write a bad review? 62,742 Chinese product reviews become a database, ten SQL answers and a dashboard of complaints by category.</p>
       <div class="metrics-row">
         <span class="metric-badge">62,774 → 62,742 Clean Reviews (10 Categories)</span>
         <span class="metric-badge">13 Complaint Themes · 5-Table SQL Schema</span>
         <span class="metric-badge">Tablet After-Sales Gap: 22.9% vs 4.3% (+18.6 pp)</span>
         <span class="metric-badge">72% Negative Rate in ≤10-Char Reviews</span>
       </div>
-      <div class="arch-box">
-        <span class="arch-label">System Architecture</span>
-        <div class="arch-flow">
-          <span class="arch-step">Raw CSV → Dedup &amp; Noise Flags</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Jieba Segmentation &amp; 13-Theme Tagging</span><span class="arch-arrow">→</span>
-          <span class="arch-step">5-Table Schema (SQLite &amp; MariaDB)</span><span class="arch-arrow">→</span>
-          <span class="arch-step">10 Window-Function SQL Queries → Tableau</span>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">Raw CSV → Dedup &amp; Noise Flags</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Jieba Segmentation &amp; 13-Theme Tagging</span><span class="arch-arrow">→</span>
+            <span class="arch-step">5-Table Schema (SQLite &amp; MariaDB)</span><span class="arch-arrow">→</span>
+            <span class="arch-step">10 Window-Function SQL Queries → Tableau</span>
+          </div>
         </div>
-      </div>
-      <div class="design-grid">
-        <div class="design-col">
-          <b>Why Do This</b>
-          <p>Aggregate star ratings cannot tell operations teams whether negative reviews stem from logistics, hidden installation fees, or post-purchase support—and public NLP corpora often contain artificial class balancing that skews naive BI dashboards.</p>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Aggregate star ratings cannot tell operations teams whether negative reviews stem from logistics, hidden installation fees, or post-purchase support—and public NLP corpora often contain artificial class balancing that skews naive BI dashboards.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Sampling diagnostics revealed 7 of 10 categories were artificially balanced 50/50 positive/negative. Instead of reporting distorted negative shares, SQL CTEs and <code>ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY neg_pct - pos_pct DESC)</code> rank within-category mention-rate differentials (pp), verified identically on both SQLite 3 and MariaDB 10.11.</p>
+          </div>
         </div>
-        <div class="design-col method">
-          <b>Why Use This Method</b>
-          <p>Sampling diagnostics revealed 7 of 10 categories were artificially balanced 50/50 positive/negative. Instead of reporting distorted negative shares, SQL CTEs and <code>ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY neg_pct - pos_pct DESC)</code> rank within-category mention-rate differentials (pp), verified identically on both SQLite 3 and MariaDB 10.11.</p>
-        </div>
-      </div>
+      </details>
       <div class="card-foot">
         <div class="tags"><span>Python (pandas, jieba)</span><span>SQL (SQLite / MySQL)</span><span>Window Functions</span><span>Tableau</span></div>
         <div class="links">
@@ -414,41 +711,87 @@
       </div>
     </article>
 
-    <!-- 6. Mini Wallet -->
-    <article class="card" data-cat="backend">
+    <article class="card" id="molecular-property-prediction" data-cat="ml">
       <div class="top">
-        <h3>Mini Wallet Backend: Concurrency-Safe Double-Entry Ledger Service</h3>
-        <span class="pill">Java 21 · Spring Boot 3.5 · MySQL 8</span>
+        <h3>Molecular Property Prediction for Drug Safety: Fingerprints vs. Graph Neural Networks</h3>
+        <span class="pill">Cheminformatics · GNN Benchmark</span>
       </div>
+      <p class="sum">Predicts toxicity and blood–brain barrier entry from the structure of a molecule, and asks whether graph neural networks really beat a simple baseline. On unseen chemical structures, they did not.</p>
       <div class="metrics-row">
-        <span class="metric-badge">10 RESTful Endpoints + JWT / BCrypt Auth</span>
-        <span class="metric-badge">8 Threads × 100 Concurrent Transfers: 0 Deadlocks</span>
-        <span class="metric-badge">0 Cent Drift · 100% Double-Entry Reconciled</span>
-        <span class="metric-badge">Idempotency-Key + Flyway + Docker Compose</span>
+        <span class="metric-badge">Tox21 Scaffold ROC-AUC: 0.781 (RF) vs 0.756 (GCN)</span>
+        <span class="metric-badge">BBBP Scaffold ROC-AUC: 0.717 vs 0.690 (GIN)</span>
+        <span class="metric-badge">+0.236 to +0.248 Random-Split Inflation Exposed</span>
+        <span class="metric-badge">6× Faster Training + Substructure Attribution</span>
       </div>
-      <div class="arch-box">
-        <span class="arch-label">System Architecture</span>
-        <div class="arch-flow">
-          <span class="arch-step">JWT Security Filter</span><span class="arch-arrow">→</span>
-          <span class="arch-step">Idempotency Replay / 409 Check</span><span class="arch-arrow">→</span>
-          <span class="arch-step">ID-Sorted SELECT FOR UPDATE Locks</span><span class="arch-arrow">→</span>
-          <span class="arch-step">DEBIT/CREDIT Double-Entry Ledger (MySQL 8)</span>
+      <details class="more">
+        <summary>Architecture, reasons and method</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">SMILES → RDKit Canonical Clean</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Zero-Leak Bemis-Murcko Scaffold Split</span><span class="arch-arrow">→</span>
+            <span class="arch-step">2048-bit ECFP4 + Descriptors vs PyG GCN/GIN</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Masked Pos-Weighted BCE &amp; Substructure Map</span>
+          </div>
         </div>
-      </div>
-      <div class="design-grid">
-        <div class="design-col">
-          <b>Why Do This</b>
-          <p>Financial transfer APIs fail subtly under real traffic: concurrent withdrawals overdraw balances, simultaneous <code>A→B</code> and <code>B→A</code> transfers deadlock the database, and client retries trigger duplicate charges.</p>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>Many molecular ML papers report ~0.95 ROC-AUC on BBBP and Tox21 using random splits that place near-identical chemical analogues in both train and test sets, creating dangerous overconfidence when screening genuinely novel drug scaffolds.</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>Bemis-Murcko scaffold splitting enforces 0 shared ring cores between train and test, exposing a +0.248 inflation gap. On Tox21 (12 assays, 17% missing labels), replacing naive <code>NaN→0</code> imputation with masked per-task positive-weighted BCE stops teaching the model that "untested means non-toxic", while Morgan ECFP4 + Random Forest beats over-parameterized GNNs on thousand-molecule datasets and maps predictions directly back to toxic substructures.</p>
+          </div>
         </div>
-        <div class="design-col method">
-          <b>Why Use This Method</b>
-          <p><code>BigDecimal</code> + <code>DECIMAL(19,2)</code> eliminates floating-point rounding; acquiring pessimistic row locks strictly in ascending <code>account_id</code> order breaks circular lock wait; a composite unique constraint <code>(user_id, idempotency_key)</code> guarantees exactly-once execution; and pairing every movement with equal <code>DEBIT</code>/<code>CREDIT</code> entries against a <code>SYSTEM</code> account makes every balance auditable.</p>
-        </div>
-      </div>
+      </details>
       <div class="card-foot">
-        <div class="tags"><span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Data JPA</span><span>MySQL 8</span><span>Flyway</span><span>JUnit 5</span><span>Docker</span></div>
+        <div class="tags"><span>PyTorch Geometric</span><span>RDKit</span><span>GCN &amp; GIN</span><span>scikit-learn</span><span>ROC-AUC &amp; PR-AUC</span></div>
         <div class="links">
-          <a href="https://github.com/YinuoWang-CS/mini-wallet" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a href="https://github.com/YinuoWang-CS/molecular-property-prediction" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="spaced-repetition-scheduler" data-cat="ml">
+      <div class="top">
+        <h3>Spaced Repetition Scheduler</h3>
+        <span class="pill">Algorithms · Bayesian Statistics</span>
+      </div>
+      <p class="sum">You have 45 minutes today: which solved problems should you review? Estimates what you still remember, then picks the set that is worth the most in that time.</p>
+      <div class="metrics-row">
+        <span class="metric-badge">Remembered After 180 Days: 81.2% vs 78.3% (Fixed Intervals)</span>
+        <span class="metric-badge">Plans 1,000 Problems in About 5 ms</span>
+        <span class="metric-badge">+2.9 Points Across 300 Simulated Learners (95% CI 2.6–3.3)</span>
+        <span class="metric-badge">44 Tests</span>
+      </div>
+      <details class="more">
+        <summary>Architecture, method and screenshot</summary>
+        <div class="arch-box">
+          <span class="arch-label">System Architecture</span>
+          <div class="arch-flow">
+            <span class="arch-step">Review History</span><span class="arch-arrow">→</span>
+            <span class="arch-step">FSRS-6 Memory Model</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Personal Parameters: Prior From 8,000 Anki Users</span><span class="arch-arrow">→</span>
+            <span class="arch-step">Knapsack → Today's Plan</span>
+          </div>
+        </div>
+        <div class="design-grid">
+          <div class="design-col">
+            <b>Why Do This</b>
+            <p>The obvious rule is to review first what you are about to forget. In this test it was no better than fixed intervals (78.1% vs 78.3%).</p>
+          </div>
+          <div class="design-col method">
+            <b>Why Use This Method</b>
+            <p>What counts is how much one review adds and how many minutes it takes, so each day becomes a knapsack problem. New users have few records, so an empirical Bayes prior keeps the 21 personal parameters realistic. The learners are simulated from real Anki users' parameters; for real people the gain will be smaller.</p>
+          </div>
+        </div>
+        <figure class="shot"><img src="projects/review-plan.webp" width="1500" height="817" alt="Page with three problems chosen for a 90-minute session on the left and the forgetting curve of one problem on the right" loading="lazy"><figcaption>Today's plan on the left; on the right, memory of one problem with and without a review today. Interface in Chinese.</figcaption></figure>
+      </details>
+      <div class="card-foot">
+        <div class="tags"><span>Python</span><span>FSRS-6</span><span>Empirical Bayes</span><span>Dynamic Programming</span><span>FastAPI</span><span>SQLite</span></div>
+        <div class="links">
+          <a href="https://github.com/YinuoWang-CS/spaced-repetition-scheduler" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
     </article>
@@ -591,7 +934,7 @@
 <section id="contact">
   <div class="eyebrow">Contact</div>
   <h2>Let's connect</h2>
-  <p>Hiring for AI/RAG engineering, data analytics / data science, or Java backend roles starting in 2027? I would love to talk.</p>
+  <p>Hiring for AI / RAG, data, MLOps or backend roles starting in 2027? I would love to talk.</p>
   <div class="contact-grid">
     <a href="mailto:wangyenak@gmail.com"><small>Email</small>wangyenak@gmail.com</a>
     <a href="https://www.linkedin.com/in/wangyenak/" target="_blank" rel="noopener"><small>LinkedIn</small>in/wangyenak</a>
@@ -629,16 +972,26 @@
   paint('sparse');
 
   // Project track filter buttons
+  const cards=[...document.querySelectorAll('#proj-list .card, .compact-grid .mini-card')];
+  document.querySelector('.filter-btn[data-f="all"]').textContent=`All Projects (${cards.length})`;
   document.querySelectorAll('.filter-btn').forEach(btn=>{
     btn.onclick=()=>{
       document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
       const f=btn.dataset.f;
-      document.querySelectorAll('#proj-list .card, .compact-grid .mini-card').forEach(card=>{
+      cards.forEach(card=>{
         const cats=(card.dataset.cat||'').split(/\s+/);
         card.classList.toggle('hidden', f!=='all' && !cats.includes(f));
       });
     };
   });
+
+  // Open or close every card; a link such as #mini-db opens that card
+  const more=[...document.querySelectorAll('details.more')], openAll=document.getElementById('open-all');
+  const label=()=>{openAll.textContent=more.every(d=>d.open)?'Close all details':'Open all details'};
+  openAll.onclick=()=>{const open=!more.every(d=>d.open);more.forEach(d=>{d.open=open});label()};
+  more.forEach(d=>d.addEventListener('toggle',label));
+  const openLinked=()=>{const d=document.querySelector('.card[id="'+CSS.escape(location.hash.slice(1))+'"] details.more');if(d)d.open=true};
+  addEventListener('hashchange',openLinked);openLinked();
 
   // Highlight active section in sidebar
   const links=[...document.querySelectorAll('#nav a')];
